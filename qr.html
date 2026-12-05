@@ -1,0 +1,1210 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#240711">
+  <meta name="description" content="مرکز کدهای QR دبیرستان دخترانه هاجر">
+  <title>مرکز کدهای QR | دبیرستان دخترانه هاجر</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --wine:#240711;
+      --wine2:#3b0b1d;
+      --burgundy:#64152f;
+      --gold:#b18a45;
+      --champagne:#d6b77a;
+      --ivory:#f1ebdd;
+      --paper:#faf7f0;
+      --white:#fffdf9;
+      --ink:#21191b;
+      --muted:#887e7d;
+      --line:rgba(59,11,29,.12);
+      --shadow:0 22px 65px rgba(36,7,17,.09);
+    }
+
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family:'Estedad',sans-serif;
+      background:var(--paper);
+      color:var(--ink);
+      overflow-x:hidden;
+    }
+
+    button,input,select { font:inherit; }
+    button { cursor:pointer; }
+    a { color:inherit; text-decoration:none; }
+
+    .container {
+      width:min(1160px,91%);
+      margin:auto;
+    }
+
+    .top-line {
+      height:4px;
+      background:linear-gradient(90deg,var(--wine),var(--gold),var(--champagne),var(--wine));
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      height:86px;
+      background:rgba(250,247,240,.95);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .nav-inner {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      width:100%;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .brand-mark {
+      width:47px;
+      height:47px;
+      border-radius:14px;
+      background:var(--wine);
+      color:var(--champagne);
+      display:grid;
+      place-items:center;
+      font-family:Georgia,serif;
+      font-size:25px;
+      border:1px solid var(--gold);
+    }
+
+    .brand-name {
+      font-weight:900;
+      color:var(--wine);
+      font-size:19px;
+      letter-spacing:1px;
+    }
+
+    .brand-sub {
+      display:block;
+      font-size:9px;
+      color:var(--gold);
+      letter-spacing:2px;
+      font-family:Arial,sans-serif;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:24px;
+      font-size:12px;
+      font-weight:600;
+      color:#594b4c;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color:var(--burgundy);
+    }
+
+    .nav-cta {
+      padding:12px 20px;
+      background:var(--wine);
+      color:var(--champagne);
+      border-radius:4px;
+      font-size:12px;
+      transition:.3s;
+    }
+
+    .nav-cta:hover {
+      background:var(--burgundy);
+      transform:translateY(-2px);
+    }
+
+    .menu-btn {
+      display:none;
+      border:0;
+      background:none;
+      color:var(--wine);
+      font-size:23px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height:420px;
+      display:flex;
+      align-items:center;
+      background:
+        radial-gradient(circle at 80% 30%,#9b624126,transparent 30%),
+        linear-gradient(115deg,#240711,#3b0b1d 65%,#50142a);
+      color:white;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before {
+      content:"";
+      position:absolute;
+      width:470px;
+      height:470px;
+      border:1px solid #d6b77a35;
+      border-radius:50%;
+      left:-140px;
+      top:-180px;
+    }
+
+    .hero::after {
+      content:"";
+      position:absolute;
+      width:330px;
+      height:330px;
+      border:1px solid #d6b77a30;
+      border-radius:50%;
+      left:-70px;
+      top:-110px;
+    }
+
+    .hero-content {
+      max-width:750px;
+      padding:80px 0;
+      position:relative;
+      z-index:2;
+    }
+
+    .eyebrow {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:var(--champagne);
+      font-size:11px;
+      letter-spacing:2px;
+      margin-bottom:20px;
+    }
+
+    .eyebrow::before {
+      content:"";
+      height:1px;
+      width:34px;
+      background:var(--gold);
+    }
+
+    .hero h1 {
+      font-size:clamp(38px,6vw,65px);
+      font-weight:900;
+      line-height:1.55;
+      margin-bottom:15px;
+    }
+
+    .hero h1 span { color:var(--champagne); }
+
+    .hero p {
+      max-width:600px;
+      color:#e7d9d8;
+      font-size:14px;
+      line-height:2.5;
+    }
+
+    .hero-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:30px;
+    }
+
+    .hero-btn {
+      padding:13px 22px;
+      border:1px solid var(--gold);
+      background:var(--champagne);
+      color:var(--wine);
+      border-radius:4px;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .hero-btn.outline {
+      background:transparent;
+      color:var(--champagne);
+    }
+
+    /* SECTION */
+
+    .section {
+      padding:80px 0;
+    }
+
+    .section-heading {
+      margin-bottom:32px;
+    }
+
+    .section-heading .small {
+      color:var(--gold);
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:2px;
+      margin-bottom:10px;
+    }
+
+    .section-heading h2 {
+      color:var(--wine);
+      font-size:clamp(25px,3vw,35px);
+      font-weight:900;
+    }
+
+    .section-heading p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:2.3;
+      max-width:700px;
+      margin-top:10px;
+    }
+
+    /* QR DIRECTORY */
+
+    .directory {
+      background:var(--ivory);
+    }
+
+    .qr-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .qr-card {
+      background:var(--white);
+      padding:25px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      transition:.35s;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .qr-card:hover {
+      transform:translateY(-7px);
+      box-shadow:var(--shadow);
+    }
+
+    .qr-card::before {
+      content:"";
+      position:absolute;
+      top:0;
+      right:0;
+      width:100%;
+      height:3px;
+      background:linear-gradient(90deg,var(--gold),var(--champagne));
+    }
+
+    .qr-card-icon {
+      width:46px;
+      height:46px;
+      display:grid;
+      place-items:center;
+      border-radius:13px;
+      background:var(--ivory);
+      color:var(--burgundy);
+      font-size:18px;
+      margin:0 auto 15px;
+    }
+
+    .qr-card h3 {
+      font-size:15px;
+      color:var(--wine);
+      margin-bottom:7px;
+    }
+
+    .qr-card p {
+      font-size:11px;
+      color:var(--muted);
+      line-height:2;
+      min-height:44px;
+    }
+
+    .qr-image {
+      width:160px;
+      height:160px;
+      background:white;
+      border:1px solid #eee6d9;
+      border-radius:5px;
+      padding:8px;
+      margin:20px auto;
+      display:grid;
+      place-items:center;
+    }
+
+    .qr-image img,
+    .qr-image canvas {
+      max-width:100%;
+      max-height:100%;
+    }
+
+    .qr-open {
+      display:inline-block;
+      padding:10px 17px;
+      background:var(--wine);
+      color:var(--champagne);
+      border-radius:4px;
+      font-size:11px;
+      transition:.3s;
+    }
+
+    .qr-open:hover { background:var(--burgundy); }
+
+    /* GENERATOR */
+
+    .generator-section {
+      background:var(--paper);
+    }
+
+    .generator-grid {
+      display:grid;
+      grid-template-columns:1fr .8fr;
+      gap:30px;
+      align-items:start;
+    }
+
+    .generator-panel {
+      background:var(--white);
+      padding:35px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      box-shadow:var(--shadow);
+    }
+
+    .generator-panel h3 {
+      color:var(--wine);
+      font-size:22px;
+      font-weight:900;
+      margin-bottom:10px;
+    }
+
+    .generator-panel > p {
+      font-size:12px;
+      color:var(--muted);
+      line-height:2.2;
+      margin-bottom:25px;
+    }
+
+    .field { margin-bottom:19px; }
+
+    .field label {
+      display:block;
+      color:#514044;
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:9px;
+    }
+
+    .field input,
+    .field select {
+      width:100%;
+      padding:14px;
+      border:1px solid #e8dfd3;
+      background:#fbf9f4;
+      border-radius:4px;
+      outline:none;
+      font-size:12px;
+      color:var(--ink);
+      transition:.25s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color:var(--gold);
+      box-shadow:0 0 0 3px #b18a451c;
+    }
+
+    .color-row {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .color-row input[type="color"] {
+      width:100%;
+      height:43px;
+      padding:4px;
+      cursor:pointer;
+    }
+
+    .generate-btn {
+      width:100%;
+      padding:15px;
+      background:var(--wine);
+      color:var(--champagne);
+      border:0;
+      border-radius:4px;
+      font-weight:800;
+      font-size:13px;
+      transition:.3s;
+    }
+
+    .generate-btn:hover {
+      background:var(--burgundy);
+      transform:translateY(-2px);
+    }
+
+    .generate-btn i { margin-left:8px; }
+
+    /* PREVIEW */
+
+    .preview-panel {
+      background:var(--wine);
+      border-radius:8px;
+      padding:35px 25px;
+      text-align:center;
+      color:white;
+      position:sticky;
+      top:110px;
+    }
+
+    .preview-panel .preview-label {
+      color:var(--champagne);
+      font-size:11px;
+      letter-spacing:2px;
+      margin-bottom:12px;
+    }
+
+    .preview-panel h3 {
+      font-size:20px;
+      margin-bottom:22px;
+    }
+
+    .preview-box {
+      width:min(250px,100%);
+      min-height:250px;
+      padding:15px;
+      margin:0 auto 22px;
+      background:white;
+      border-radius:7px;
+      display:grid;
+      place-items:center;
+    }
+
+    #generatedQR {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      min-height:220px;
+    }
+
+    #generatedQR img,
+    #generatedQR canvas {
+      max-width:100%;
+      height:auto;
+    }
+
+    .preview-hint {
+      color:#dfcfcb;
+      font-size:11px;
+      line-height:2.2;
+      margin-bottom:20px;
+    }
+
+    .preview-actions {
+      display:flex;
+      gap:10px;
+    }
+
+    .preview-actions button {
+      flex:1;
+      padding:12px 8px;
+      border:1px solid var(--gold);
+      border-radius:4px;
+      background:var(--champagne);
+      color:var(--wine);
+      font-size:11px;
+      font-weight:800;
+    }
+
+    .preview-actions button:disabled {
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    /* GUIDE */
+
+    .guide {
+      background:var(--ivory);
+    }
+
+    .guide-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .guide-card {
+      padding:28px;
+      background:var(--white);
+      border:1px solid var(--line);
+      border-radius:7px;
+    }
+
+    .guide-number {
+      font-family:Georgia,serif;
+      font-size:35px;
+      color:var(--gold);
+      margin-bottom:12px;
+    }
+
+    .guide-card h3 {
+      color:var(--wine);
+      font-size:15px;
+      margin-bottom:10px;
+    }
+
+    .guide-card p {
+      color:var(--muted);
+      font-size:12px;
+      line-height:2.3;
+    }
+
+    .security-note {
+      margin-top:30px;
+      background:#fffdf9;
+      border-right:4px solid var(--gold);
+      padding:22px;
+      color:#665b58;
+      font-size:12px;
+      line-height:2.4;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background:var(--wine);
+      color:#e9dfd6;
+      padding:60px 0 25px;
+    }
+
+    .footer-grid {
+      display:grid;
+      grid-template-columns:1.3fr 1fr 1fr;
+      gap:40px;
+      padding-bottom:35px;
+    }
+
+    .footer-brand {
+      color:var(--champagne);
+      font-size:24px;
+      font-weight:900;
+      margin-bottom:15px;
+    }
+
+    .footer-about {
+      color:#c8b8b6;
+      font-size:12px;
+      line-height:2.5;
+      max-width:320px;
+    }
+
+    .footer-title {
+      color:var(--champagne);
+      font-size:14px;
+      margin-bottom:18px;
+    }
+
+    .footer-links {
+      display:grid;
+      gap:13px;
+      font-size:12px;
+      color:#d1c2bd;
+    }
+
+    .footer-links a:hover { color:var(--champagne); }
+
+    .footer-bottom {
+      border-top:1px solid #ffffff20;
+      padding-top:22px;
+      text-align:center;
+      color:#bba9a6;
+      font-size:10px;
+      line-height:2;
+    }
+
+    /* ANIMATION */
+
+    .reveal {
+      opacity:0;
+      transform:translateY(25px);
+      transition:.7s;
+    }
+
+    .reveal.visible {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:950px) {
+      .nav-links {
+        display:none;
+        position:absolute;
+        top:86px;
+        right:0;
+        left:0;
+        background:var(--paper);
+        padding:25px;
+        flex-direction:column;
+        align-items:stretch;
+        box-shadow:var(--shadow);
+      }
+
+      .nav-links.show { display:flex; }
+      .menu-btn { display:block; }
+      .nav-cta { display:none; }
+      .generator-grid { grid-template-columns:1fr; }
+      .preview-panel { position:static; }
+    }
+
+    @media(max-width:700px) {
+      .qr-grid,.guide-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; gap:30px; }
+      .generator-panel { padding:24px 18px; }
+      .hero { min-height:370px; }
+      .hero-content { padding:65px 0; }
+      .section { padding:60px 0; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior:auto !important;
+        transition:none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-line"></div>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">H</div>
+        <div>
+          <div class="brand-name">HAJER</div>
+          <span class="brand-sub">DIGITAL SCHOOL</span>
+        </div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">خانه</a>
+        <a href="news.html">اخبار</a>
+        <a href="about.html">درباره هاجر</a>
+        <a href="timetable.html">برنامه درسی</a>
+        <a href="events.html">رویدادها</a>
+        <a href="achievements.html">افتخارات</a>
+        <a href="gallery.html">گالری</a>
+        <a href="library.html">کتابخانه</a>
+        <a href="contact.html">ارتباط با ما</a>
+        <a href="qr.html" class="active">مرکز QR</a>
+      </div>
+
+      <a href="#generator" class="nav-cta">ساخت QR اختصاصی</a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">HAJER • DIGITAL ACCESS</div>
+        <h1>یک اسکن تا<br><span>جهان هاجر</span></h1>
+        <p>
+          دسترسی سریع و هوشمند به بخش‌های مختلف دبیرستان دخترانه هاجر.
+          کدهای QR اختصاصی را اسکن کنید یا کد جدید خود را بسازید.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#directory" class="hero-btn">
+            مشاهده کدهای QR
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+          <a href="#generator" class="hero-btn outline">
+            ساخت کد اختصاصی
+            <i class="fa-solid fa-qrcode"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- QR DIRECTORY -->
+    <section class="section directory" id="directory">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="small">QUICK ACCESS</div>
+          <h2>درگاه‌های هوشمند هاجر</h2>
+          <p>کدهای زیر برای دسترسی سریع به صفحات مختلف سایت طراحی شده‌اند. برای استفاده، کد را با دوربین تلفن همراه اسکن کنید.</p>
+        </div>
+
+        <div class="qr-grid" id="qrGrid">
+
+          <article class="qr-card reveal">
+            <div class="qr-card-icon"><i class="fa-solid fa-house"></i></div>
+            <h3>صفحه اصلی هاجر</h3>
+            <p>ورود به درگاه اصلی مدرسه و مشاهده امکانات سایت</p>
+            <div class="qr-image" id="qr-home"></div>
+            <a class="qr-open" href="index.html">ورود به صفحه <i class="fa-solid fa-arrow-left"></i></a>
+          </article>
+
+          <article class="qr-card reveal">
+            <div class="qr-card-icon"><i class="fa-solid fa-newspaper"></i></div>
+            <h3>اخبار مدرسه</h3>
+            <p>دسترسی به خبرها، اطلاعیه‌ها و گزارش‌های مدرسه</p>
+            <div class="qr-image" id="qr-news"></div>
+            <a class="qr-open" href="news.html">مشاهده اخبار <i class="fa-solid fa-arrow-left"></i></a>
+          </article>
+
+          <article class="qr-card reveal">
+            <div class="qr-card-icon"><i class="fa-solid fa-book-open"></i></div>
+            <h3>کتابخانه دیجیتال</h3>
+            <p>دسترسی به منابع و محتوای آموزشی</p>
+            <div class="qr-image" id="qr-library"></div>
+            <a class="qr-open" href="library.html">ورود به کتابخانه <i class="fa-solid fa-arrow-left"></i></a>
+          </article>
+
+          <article class="qr-card reveal">
+            <div class="qr-card-icon"><i class="fa-solid fa-calendar-days"></i></div>
+            <h3>رویدادهای مدرسه</h3>
+            <p>مشاهده برنامه‌ها، مناسبت‌ها و فعالیت‌های مدرسه</p>
+            <div class="qr-image" id="qr-events"></div>
+            <a class="qr-open" href="events.html">مشاهده رویدادها <i class="fa-solid fa-arrow-left"></i></a>
+          </article>
+
+          <article class="qr-card reveal">
+            <div class="qr-card-icon"><i class="fa-solid fa-trophy"></i></div>
+            <h3>افتخارات هاجر</h3>
+            <p>آشنایی با موفقیت‌ها و دستاوردهای دانش‌آموزان</p>
+            <div class="qr-image" id="qr-achievements"></div>
+            <a class="qr-open" href="achievements.html">مشاهده افتخارات <i class="fa-solid fa-arrow-left"></i></a>
+          </article>
+
+          <article class="qr-card reveal">
+            <div class="qr-card-icon"><i class="fa-solid fa-envelope"></i></div>
+            <h3>ارتباط با مدرسه</h3>
+            <p>دسترسی به اطلاعات تماس و فرم ارتباطی</p>
+            <div class="qr-image" id="qr-contact"></div>
+            <a class="qr-open" href="contact.html">ارتباط با ما <i class="fa-solid fa-arrow-left"></i></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- QR GENERATOR -->
+    <section class="section generator-section" id="generator">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="small">CREATE YOUR QR</div>
+          <h2>ساخت کد QR اختصاصی</h2>
+          <p>لینک، متن یا آدرس موردنظر خود را وارد کنید و کد QR اختصاصی خود را با رنگ دلخواه بسازید.</p>
+        </div>
+
+        <div class="generator-grid">
+
+          <div class="generator-panel reveal">
+            <h3>طراحی کد جدید</h3>
+            <p>تنظیمات موردنظر را انتخاب کنید و دکمه ساخت کد را بزنید.</p>
+
+            <div class="field">
+              <label for="qrText">لینک یا متن موردنظر</label>
+              <input type="text" id="qrText" placeholder="https://example.com">
+            </div>
+
+            <div class="field">
+              <label for="qrTitle">عنوان کد QR</label>
+              <input type="text" id="qrTitle" placeholder="مثلاً درگاه اختصاصی هاجر">
+            </div>
+
+            <div class="field">
+              <label for="qrSize">اندازه کد</label>
+              <select id="qrSize">
+                <option value="180">کوچک</option>
+                <option value="240" selected>متوسط</option>
+                <option value="320">بزرگ</option>
+              </select>
+            </div>
+
+            <div class="color-row">
+              <div class="field">
+                <label for="qrColor">رنگ کد</label>
+                <input type="color" id="qrColor" value="#240711">
+              </div>
+
+              <div class="field">
+                <label for="bgColor">رنگ پس‌زمینه</label>
+                <input type="color" id="bgColor" value="#ffffff">
+              </div>
+            </div>
+
+            <button class="generate-btn" id="generateBtn">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              ساخت کد QR
+            </button>
+          </div>
+
+          <div class="preview-panel reveal">
+            <div class="preview-label">YOUR CUSTOM QR</div>
+            <h3 id="previewTitle">پیش‌نمایش کد شما</h3>
+
+            <div class="preview-box">
+              <div id="generatedQR">
+                <div style="text-align:center;color:#887e7d;font-size:12px;line-height:2;">
+                  <i class="fa-solid fa-qrcode" style="font-size:45px;color:#b18a45;display:block;margin-bottom:12px;"></i>
+                  کد QR شما اینجا نمایش داده می‌شود.
+                </div>
+              </div>
+            </div>
+
+            <p class="preview-hint" id="previewHint">
+              ابتدا متن یا لینک خود را وارد کنید.
+            </p>
+
+            <div class="preview-actions">
+              <button id="downloadBtn" disabled>
+                <i class="fa-solid fa-download"></i>
+                دانلود تصویر
+              </button>
+              <button id="printBtn" disabled>
+                <i class="fa-solid fa-print"></i>
+                چاپ کد
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section class="section guide">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="small">HOW IT WORKS</div>
+          <h2>چگونه از کد QR استفاده کنیم؟</h2>
+          <p>استفاده از کدهای QR سریع، ساده و بدون نیاز به تایپ آدرس صفحات است.</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card reveal">
+            <div class="guide-number">01</div>
+            <h3>دوربین را باز کنید</h3>
+            <p>دوربین تلفن همراه یا یک برنامه معتبر اسکن QR را باز کنید.</p>
+          </article>
+
+          <article class="guide-card reveal">
+            <div class="guide-number">02</div>
+            <h3>کد را اسکن کنید</h3>
+            <p>دوربین را روبه‌روی کد قرار دهید تا لینک مربوط به آن شناسایی شود.</p>
+          </article>
+
+          <article class="guide-card reveal">
+            <div class="guide-number">03</div>
+            <h3>وارد صفحه شوید</h3>
+            <p>پس از بررسی آدرس، روی اعلان نمایش‌داده‌شده بزنید تا صفحه باز شود.</p>
+          </article>
+        </div>
+
+        <div class="security-note reveal">
+          <i class="fa-solid fa-shield-halved"></i>
+          <strong>نکته امنیتی:</strong>
+          پیش از بازکردن لینک QR، نشانی نمایش‌داده‌شده را بررسی کنید. کدهای ناشناس ممکن است به صفحات نامعتبر هدایت کنند.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">HAJER</div>
+          <p class="footer-about">
+            دبیرستان دخترانه هاجر؛ فضایی برای یادگیری،
+            خلاقیت، رشد و ساختن آینده‌ای روشن‌تر.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">دسترسی سریع</h3>
+          <div class="footer-links">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="news.html">اخبار مدرسه</a>
+            <a href="about.html">درباره ما</a>
+            <a href="achievements.html">افتخارات</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-title">بخش‌های سایت</h3>
+          <div class="footer-links">
+            <a href="gallery.html">گالری</a>
+            <a href="library.html">کتابخانه</a>
+            <a href="events.html">رویدادها</a>
+            <a href="contact.html">ارتباط با ما</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © تمامی حقوق این وب‌سایت متعلق به دبیرستان دخترانه هاجر است.
+        <br>
+        HAJER DIGITAL SCHOOL
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // MOBILE MENU
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    // QR DIRECTORY
+    // آدرس اصلی سایت را بعد از انتشار نهایی اینجا تنظیم کنید.
+    const SITE_URL = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
+
+    const directoryItems = [
+      { id:'qr-home', page:'index.html' },
+      { id:'qr-news', page:'news.html' },
+      { id:'qr-library', page:'library.html' },
+      { id:'qr-events', page:'events.html' },
+      { id:'qr-achievements', page:'achievements.html' },
+      { id:'qr-contact', page:'contact.html' }
+    ];
+
+    function createDirectoryQR() {
+      if (typeof QRCode === 'undefined') {
+        document.querySelectorAll('.qr-image').forEach(box => {
+          box.textContent = 'کتابخانه QR بارگذاری نشد.';
+        });
+        return;
+      }
+
+      directoryItems.forEach(item => {
+        const box = document.getElementById(item.id);
+        if (!box) return;
+
+        box.innerHTML = '';
+
+        const url = new URL(item.page, SITE_URL).href;
+
+        new QRCode(box, {
+          text:url,
+          width:140,
+          height:140,
+          colorDark:'#240711',
+          colorLight:'#ffffff',
+          correctLevel:QRCode.CorrectLevel.H
+        });
+      });
+    }
+
+    createDirectoryQR();
+
+    // CUSTOM QR GENERATOR
+    const qrText = document.getElementById('qrText');
+    const qrTitle = document.getElementById('qrTitle');
+    const qrSize = document.getElementById('qrSize');
+    const qrColor = document.getElementById('qrColor');
+    const bgColor = document.getElementById('bgColor');
+    const generateBtn = document.getElementById('generateBtn');
+    const generatedQR = document.getElementById('generatedQR');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewHint = document.getElementById('previewHint');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const printBtn = document.getElementById('printBtn');
+
+    let currentQRCanvas = null;
+    let currentQRImage = null;
+
+    generateBtn.addEventListener('click', () => {
+      const value = qrText.value.trim();
+
+      if (!value) {
+        alert('لطفاً ابتدا لینک یا متن موردنظر را وارد کنید.');
+        qrText.focus();
+        return;
+      }
+
+      if (typeof QRCode === 'undefined') {
+        alert('کتابخانه ساخت QR بارگذاری نشده است. اتصال اینترنت را بررسی کنید.');
+        return;
+      }
+
+      generatedQR.innerHTML = '';
+
+      const size = Number(qrSize.value);
+
+      new QRCode(generatedQR, {
+        text:value,
+        width:size,
+        height:size,
+        colorDark:qrColor.value,
+        colorLight:bgColor.value,
+        correctLevel:QRCode.CorrectLevel.H
+      });
+
+      previewTitle.textContent = qrTitle.value.trim() || 'کد اختصاصی هاجر';
+      previewHint.textContent = 'کد شما با موفقیت ساخته شد. می‌توانید آن را ذخیره یا چاپ کنید.';
+
+      downloadBtn.disabled = false;
+      printBtn.disabled = false;
+
+      // QRCode.js renders a canvas or image depending on browser support.
+      setTimeout(() => {
+        currentQRCanvas = generatedQR.querySelector('canvas');
+        currentQRImage = generatedQR.querySelector('img');
+      }, 100);
+    });
+
+    // DOWNLOAD QR
+    downloadBtn.addEventListener('click', () => {
+      const canvas = generatedQR.querySelector('canvas');
+      const image = generatedQR.querySelector('img');
+
+      let dataURL = '';
+
+      if (canvas) {
+        dataURL = canvas.toDataURL('image/png');
+      } else if (image && image.src) {
+        dataURL = image.src;
+      } else {
+        alert('ابتدا یک کد QR بسازید.');
+        return;
+      }
+
+      const link = document.createElement('a');
+      link.href = dataURL;
+      link.download = 'HAJER-QR.png';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+
+    // PRINT QR
+    printBtn.addEventListener('click', () => {
+      const canvas = generatedQR.querySelector('canvas');
+      const image = generatedQR.querySelector('img');
+
+      let dataURL = '';
+
+      if (canvas) {
+        dataURL = canvas.toDataURL('image/png');
+      } else if (image && image.src) {
+        dataURL = image.src;
+      }
+
+      if (!dataURL) {
+        alert('ابتدا یک کد QR بسازید.');
+        return;
+      }
+
+      const printWindow = window.open('', '_blank');
+
+      if (!printWindow) {
+        alert('مرورگر اجازه بازشدن پنجره چاپ را نداد. اجازه بازشدن پنجره‌ها را فعال کنید.');
+        return;
+      }
+
+      const safeTitle = (qrTitle.value.trim() || 'کد QR هاجر')
+        .replace(/[&<>"']/g, '');
+
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="fa" dir="rtl">
+        <head>
+          <meta charset="UTF-8">
+          <title>${safeTitle}</title>
+          <style>
+            body {
+              font-family:Tahoma,sans-serif;
+              text-align:center;
+              padding:40px;
+              color:#240711;
+            }
+            img {
+              width:260px;
+              max-width:90%;
+              height:auto;
+              margin:25px auto;
+            }
+          </style>
+        </head>
+        <body>
+          <h2>${safeTitle}</h2>
+          <img src="${dataURL}" alt="QR Code">
+          <p>HAJER DIGITAL SCHOOL</p>
+          <script>
+            window.onload = function() {
+              window.print();
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+
+      printWindow.document.close();
+    });
+
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+</body>
+</html>
