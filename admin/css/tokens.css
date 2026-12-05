@@ -1,0 +1,515 @@
+
+/* =========================================================
+   HAJAR DIGITAL SCHOOL
+   DESIGN SYSTEM — GLOBAL DESIGN TOKENS
+   Version: 1.0.0
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   01. COLOR SYSTEM
+   --------------------------------------------------------- */
+
+:root {
+
+  /* BRAND COLORS */
+
+  --hajar-wine: #240711;
+  --hajar-wine-deep: #18040B;
+  --hajar-wine-light: #3B0B1D;
+  --hajar-burgundy: #64152F;
+  --hajar-burgundy-light: #812641;
+
+  /* GOLD SYSTEM */
+
+  --hajar-gold: #B18A45;
+  --hajar-gold-light: #D6B77A;
+  --hajar-gold-pale: #E9D7AD;
+  --hajar-champagne: #F0E2C2;
+
+  /* NEUTRAL COLORS */
+
+  --hajar-cream: #F1EBDD;
+  --hajar-paper: #FAF7F0;
+  --hajar-white: #FFFFFF;
+  --hajar-black: #171313;
+
+  --hajar-gray-50: #FAF9F7;
+  --hajar-gray-100: #F3F0EA;
+  --hajar-gray-200: #EAE2D7;
+  --hajar-gray-300: #D9CFC3;
+  --hajar-gray-400: #B9ADA5;
+  --hajar-gray-500: #96888A;
+  --hajar-gray-600: #77696A;
+  --hajar-gray-700: #55484A;
+  --hajar-gray-800: #352A2B;
+  --hajar-gray-900: #20191A;
+
+  /* SEMANTIC COLORS */
+
+  --hajar-success: #537D66;
+  --hajar-success-light: #EAF3EC;
+
+  --hajar-warning: #B18A45;
+  --hajar-warning-light: #F8F0DF;
+
+  --hajar-danger: #B44B57;
+  --hajar-danger-light: #FCEDEE;
+
+  --hajar-info: #54758A;
+  --hajar-info-light: #EAF1F5;
+
+
+  /* -------------------------------------------------------
+     02. BACKGROUND COLORS
+     ------------------------------------------------------- */
+
+  --bg-primary: var(--hajar-paper);
+  --bg-secondary: var(--hajar-white);
+  --bg-tertiary: var(--hajar-cream);
+
+  --bg-dark: var(--hajar-wine);
+  --bg-dark-secondary: var(--hajar-wine-light);
+
+  --bg-brand: var(--hajar-burgundy);
+  --bg-gold: var(--hajar-gold);
+
+  --bg-overlay: rgba(24, 4, 11, 0.72);
+  --bg-glass: rgba(250, 247, 240, 0.82);
+
+
+  /* -------------------------------------------------------
+     03. TEXT COLORS
+     ------------------------------------------------------- */
+
+  --text-primary: var(--hajar-gray-900);
+  --text-secondary: var(--hajar-gray-600);
+  --text-muted: var(--hajar-gray-500);
+
+  --text-inverse: var(--hajar-cream);
+  --text-white: var(--hajar-white);
+
+  --text-brand: var(--hajar-burgundy);
+  --text-gold: var(--hajar-gold);
+
+  --text-success: var(--hajar-success);
+  --text-danger: var(--hajar-danger);
+
+
+  /* -------------------------------------------------------
+     04. BORDER COLORS
+     ------------------------------------------------------- */
+
+  --border-primary: var(--hajar-gray-200);
+  --border-secondary: var(--hajar-gray-300);
+
+  --border-brand: rgba(100, 21, 47, 0.22);
+  --border-gold: rgba(177, 138, 69, 0.35);
+
+  --border-light: rgba(255, 255, 255, 0.12);
+  --border-dark: rgba(36, 7, 17, 0.15);
+
+
+  /* -------------------------------------------------------
+     05. TYPOGRAPHY
+     ------------------------------------------------------- */
+
+  --font-primary: 'Estedad', sans-serif;
+  --font-secondary: 'Vazirmatn', sans-serif;
+  --font-editorial: 'Georgia', serif;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  --text-xs: 0.72rem;
+  --text-sm: 0.85rem;
+  --text-base: 1rem;
+  --text-md: 1.08rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 3.75rem;
+  --text-6xl: 4.5rem;
+
+  --line-height-tight: 1.35;
+  --line-height-normal: 1.8;
+  --line-height-relaxed: 2.1;
+
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.08em;
+
+
+  /* -------------------------------------------------------
+     06. SPACING SYSTEM
+     ------------------------------------------------------- */
+
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --section-padding-y: clamp(4rem, 8vw, 8rem);
+  --section-padding-x: clamp(1.2rem, 5vw, 5rem);
+
+
+  /* -------------------------------------------------------
+     07. BORDER RADIUS
+     ------------------------------------------------------- */
+
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: 7px;
+  --radius-md: 11px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 30px;
+  --radius-3xl: 40px;
+  --radius-full: 9999px;
+
+
+  /* -------------------------------------------------------
+     08. SHADOW SYSTEM
+     ------------------------------------------------------- */
+
+  --shadow-xs:
+    0 2px 6px rgba(36, 7, 17, 0.04);
+
+  --shadow-sm:
+    0 4px 12px rgba(36, 7, 17, 0.06);
+
+  --shadow-md:
+    0 8px 25px rgba(36, 7, 17, 0.08);
+
+  --shadow-lg:
+    0 15px 40px rgba(36, 7, 17, 0.12);
+
+  --shadow-xl:
+    0 25px 65px rgba(36, 7, 17, 0.16);
+
+  --shadow-gold:
+    0 8px 28px rgba(177, 138, 69, 0.19);
+
+  --shadow-card:
+    0 10px 35px rgba(36, 7, 17, 0.055);
+
+  --shadow-elegant:
+    0 25px 70px rgba(24, 4, 11, 0.22);
+
+
+  /* -------------------------------------------------------
+     09. GRADIENT SYSTEM
+     ------------------------------------------------------- */
+
+  --gradient-brand:
+    linear-gradient(135deg, #240711 0%, #3B0B1D 55%, #64152F 100%);
+
+  --gradient-gold:
+    linear-gradient(135deg, #B18A45 0%, #E9D7AD 50%, #B18A45 100%);
+
+  --gradient-gold-soft:
+    linear-gradient(135deg, #D6B77A, #F0E2C2);
+
+  --gradient-dark:
+    linear-gradient(145deg, #18040B, #310A19 60%, #240711);
+
+  --gradient-cream:
+    linear-gradient(135deg, #FAF7F0, #F1EBDD);
+
+  --gradient-overlay:
+    linear-gradient(180deg, transparent, rgba(24, 4, 11, 0.88));
+
+
+  /* -------------------------------------------------------
+     10. TRANSITIONS
+     ------------------------------------------------------- */
+
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.55s ease;
+
+  --transition-elegant:
+    0.65s cubic-bezier(0.22, 1, 0.36, 1);
+
+  --transition-spring:
+    0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+
+  /* -------------------------------------------------------
+     11. Z-INDEX SYSTEM
+     ------------------------------------------------------- */
+
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-header: 300;
+  --z-overlay: 800;
+  --z-sidebar: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+  --z-tooltip: 1200;
+
+
+  /* -------------------------------------------------------
+     12. LAYOUT
+     ------------------------------------------------------- */
+
+  --container-xs: 540px;
+  --container-sm: 720px;
+  --container-md: 960px;
+  --container-lg: 1140px;
+  --container-xl: 1320px;
+  --container-2xl: 1480px;
+
+  --header-height: 82px;
+  --header-height-mobile: 68px;
+
+  --sidebar-width: 265px;
+
+  --content-width: 1320px;
+
+
+  /* -------------------------------------------------------
+     13. BUTTON TOKENS
+     ------------------------------------------------------- */
+
+  --button-height-sm: 38px;
+  --button-height-md: 46px;
+  --button-height-lg: 56px;
+
+  --button-padding-x: 1.5rem;
+
+  --button-radius: var(--radius-md);
+
+  --button-font-size: var(--text-sm);
+  --button-font-weight: var(--font-weight-semibold);
+
+
+  /* -------------------------------------------------------
+     14. INPUT TOKENS
+     ------------------------------------------------------- */
+
+  --input-height: 52px;
+  --input-background: var(--hajar-white);
+  --input-border: var(--border-primary);
+  --input-border-focus: var(--hajar-gold);
+
+  --input-radius: var(--radius-md);
+  --input-padding-x: 1rem;
+
+
+  /* -------------------------------------------------------
+     15. CARD TOKENS
+     ------------------------------------------------------- */
+
+  --card-background: var(--hajar-white);
+  --card-border: var(--border-primary);
+  --card-radius: var(--radius-lg);
+  --card-padding: 1.5rem;
+  --card-shadow: var(--shadow-card);
+
+
+  /* -------------------------------------------------------
+     16. ANIMATION SETTINGS
+     ------------------------------------------------------- */
+
+  --animation-duration-fast: 0.25s;
+  --animation-duration-normal: 0.5s;
+  --animation-duration-slow: 0.9s;
+
+  --animation-distance-small: 12px;
+  --animation-distance-medium: 25px;
+  --animation-distance-large: 45px;
+
+
+  /* -------------------------------------------------------
+     17. IMAGE SETTINGS
+     ------------------------------------------------------- */
+
+  --image-radius: var(--radius-lg);
+  --image-overlay-dark: rgba(24, 4, 11, 0.55);
+  --image-overlay-light: rgba(250, 247, 240, 0.15);
+
+
+  /* -------------------------------------------------------
+     18. RESPONSIVE BREAKPOINT REFERENCES
+     ------------------------------------------------------- */
+
+  --breakpoint-mobile: 480px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1280px;
+  --breakpoint-wide: 1536px;
+
+}
+
+
+/* =========================================================
+   19. GLOBAL DESIGN FOUNDATION
+   ========================================================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  font-family: var(--font-primary);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--hajar-gold);
+  color: var(--hajar-wine);
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(177, 138, 69, 0.55);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   20. ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
+
+
+/* =========================================================
+   21. DARK THEME FOUNDATION
+   Optional class: body.theme-dark
+   ========================================================= */
+
+body.theme-dark {
+
+  --bg-primary: #180B10;
+  --bg-secondary: #240F18;
+  --bg-tertiary: #321622;
+
+  --text-primary: #F1EBDD;
+  --text-secondary: #C0B2AD;
+  --text-muted: #9C8D8D;
+
+  --border-primary: rgba(214, 183, 122, 0.16);
+  --border-secondary: rgba(214, 183, 122, 0.25);
+
+  --card-background: #28121B;
+  --input-background: #28121B;
+
+  background: var(--bg-primary);
+  color: var(--text-primary);
+
+}
+
+
+/* =========================================================
+   22. BRAND UTILITIES
+   ========================================================= */
+
+.text-gold {
+  color: var(--hajar-gold);
+}
+
+.text-burgundy {
+  color: var(--hajar-burgundy);
+}
+
+.text-cream {
+  color: var(--hajar-cream);
+}
+
+.bg-wine {
+  background: var(--hajar-wine);
+}
+
+.bg-gold {
+  background: var(--hajar-gold);
+}
+
+.bg-cream {
+  background: var(--hajar-cream);
+}
+
+.border-gold {
+  border: 1px solid var(--border-gold);
+}
+
+.shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
+
+.gradient-brand {
+  background: var(--gradient-brand);
+}
+
+.gradient-gold {
+  background: var(--gradient-gold);
+}
+
+
+/* =========================================================
+   END OF HAJAR DESIGN TOKENS
+   ========================================================= */
