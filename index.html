@@ -1,0 +1,1268 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#240711">
+
+  <title>HAJER | مدرسه دخترانه هاجر</title>
+
+  <meta name="description" content="وب‌سایت هوشمند مدرسه دخترانه هاجر؛ اخبار، اطلاعیه‌ها، برنامه‌های آموزشی، افتخارات و فعالیت‌های مدرسه.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link rel="icon" href="assets/icons/favicon.png">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --burgundy: #240711;
+      --burgundy-light: #3B0B1D;
+      --burgundy-mid: #64152F;
+      --gold: #B18A45;
+      --gold-light: #D6B77A;
+      --ivory: #F1EBDD;
+      --white: #FCFAF6;
+      --dark: #171313;
+      --muted: #8C8580;
+      --border: rgba(177,138,69,.22);
+      --font-fa: 'Estedad', sans-serif;
+      --font-en: 'Playfair Display', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--dark);
+      font-family: var(--font-fa);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .top-line {
+      height: 3px;
+      background: linear-gradient(90deg, #240711, #B18A45, #D6B77A, #240711);
+    }
+
+    /* HEADER */
+
+    .header {
+      height: 88px;
+      background: rgba(36,7,17,.97);
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-mark {
+      width: 49px;
+      height: 49px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      font-family: var(--font-en);
+      font-size: 30px;
+      transform: rotate(45deg);
+      box-shadow: 0 0 22px rgba(177,138,69,.12);
+    }
+
+    .brand-mark span {
+      transform: rotate(-45deg);
+    }
+
+    .brand-name {
+      font-family: var(--font-en);
+      font-size: 25px;
+      letter-spacing: 4px;
+      color: var(--gold-light);
+    }
+
+    .brand-subtitle {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #D7C6B4;
+      margin-top: 4px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+    }
+
+    .nav a {
+      color: #E8DED5;
+      font-size: 12px;
+      transition: .3s;
+    }
+
+    .nav a:hover {
+      color: var(--gold-light);
+    }
+
+    .header-action {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 11px 20px;
+      font-size: 11px;
+      transition: .3s;
+    }
+
+    .header-action:hover {
+      background: var(--gold);
+      color: var(--burgundy);
+    }
+
+    .menu-toggle {
+      display: none;
+      color: var(--gold-light);
+      background: none;
+      border: 0;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 690px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(119,49,68,.4), transparent 40%),
+        linear-gradient(120deg, #19060D, #3B0B1D 65%, #200711);
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      padding: 85px 9%;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .14;
+      background-image:
+        linear-gradient(rgba(214,183,122,.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214,183,122,.14) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: linear-gradient(90deg, transparent, black);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--gold-light);
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 27px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 77px);
+      font-weight: 800;
+      line-height: 1.65;
+      margin-bottom: 13px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .hero-description {
+      font-size: 14px;
+      line-height: 2.5;
+      color: #D5C5C1;
+      max-width: 540px;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, #B18A45, #E0C58E);
+      color: #240711;
+      padding: 15px 28px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: .35s;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(177,138,69,.23);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(214,183,122,.5);
+      color: var(--ivory);
+      padding: 15px 28px;
+      font-size: 12px;
+      transition: .3s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(214,183,122,.12);
+    }
+
+    /* 3D DECORATION */
+
+    .hero-visual {
+      position: absolute;
+      left: 7%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(440px, 39vw);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .orb {
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      position: absolute;
+      background:
+        radial-gradient(circle at 30% 25%, #D6B77A, #87562F 20%, #3B0B1D 57%, #16060D 80%);
+      box-shadow:
+        inset -30px -35px 70px #100409,
+        inset 15px 12px 40px rgba(255,230,174,.3),
+        0 0 80px rgba(177,138,69,.19);
+      animation: floatOrb 7s ease-in-out infinite;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 390px;
+      height: 145px;
+      border: 1px solid rgba(214,183,122,.55);
+      border-radius: 50%;
+      transform: rotate(-32deg);
+      animation: orbitSpin 18s linear infinite;
+    }
+
+    .orbit-two {
+      width: 400px;
+      height: 170px;
+      transform: rotate(45deg);
+      border-color: rgba(214,183,122,.27);
+      animation-duration: 24s;
+    }
+
+    .orbit-three {
+      width: 310px;
+      height: 310px;
+      border-color: rgba(214,183,122,.22);
+      transform: rotateX(65deg);
+    }
+
+    .orb-core {
+      position: absolute;
+      z-index: 2;
+      color: #F1D9A6;
+      font-family: var(--font-en);
+      font-size: 95px;
+      font-weight: 600;
+      text-shadow: 0 5px 35px rgba(0,0,0,.4);
+    }
+
+    .hero-number {
+      position: absolute;
+      bottom: 20px;
+      left: 8%;
+      font-family: var(--font-en);
+      color: rgba(214,183,122,.2);
+      font-size: 90px;
+    }
+
+    @keyframes floatOrb {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(8deg); }
+    }
+
+    @keyframes orbitSpin {
+      from { rotate: 0deg; }
+      to { rotate: 360deg; }
+    }
+
+    /* ANNOUNCEMENT */
+
+    .announcement {
+      background: var(--gold);
+      color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      min-height: 51px;
+      gap: 22px;
+      padding: 0 7%;
+    }
+
+    .announcement-label {
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 800;
+      border-left: 1px solid rgba(36,7,17,.3);
+      padding-left: 20px;
+    }
+
+    .announcement-text {
+      font-size: 11px;
+      white-space: nowrap;
+      animation: announcementMove 20s linear infinite;
+    }
+
+    @keyframes announcementMove {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    /* COMMON SECTIONS */
+
+    .section {
+      padding: 100px 8%;
+    }
+
+    .section-heading {
+      margin-bottom: 45px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+    }
+
+    .section-kicker {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      font-family: var(--font-en);
+      direction: ltr;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 13px;
+      line-height: 2;
+    }
+
+    .view-all {
+      color: var(--burgundy-mid);
+      font-size: 11px;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 8px;
+      white-space: nowrap;
+    }
+
+    /* QUICK ACCESS */
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 18px;
+    }
+
+    .quick-card {
+      background: white;
+      border: 1px solid #E9E0D6;
+      padding: 30px 20px;
+      min-height: 170px;
+      transition: .35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quick-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      height: 3px;
+      width: 0;
+      background: var(--gold);
+      transition: .4s;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(36,7,17,.09);
+    }
+
+    .quick-card:hover::after {
+      width: 100%;
+    }
+
+    .quick-icon {
+      font-size: 30px;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .quick-card h3 {
+      font-size: 14px;
+      color: var(--burgundy);
+      margin-bottom: 9px;
+    }
+
+    .quick-card p {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    /* NEWS */
+
+    .news-section {
+      background: #F1EBDD;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .news-card {
+      background: var(--white);
+      border: 1px solid #E7DCCE;
+      overflow: hidden;
+      transition: .35s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 45px rgba(36,7,17,.1);
+    }
+
+    .news-image {
+      height: 220px;
+      background: linear-gradient(135deg,#3B0B1D,#9D7957);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .news-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .6s;
+    }
+
+    .news-card:hover .news-image img {
+      transform: scale(1.06);
+    }
+
+    .news-category {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--gold);
+      color: var(--burgundy);
+      font-size: 10px;
+      padding: 7px 12px;
+      z-index: 2;
+    }
+
+    .news-body {
+      padding: 22px;
+    }
+
+    .news-date {
+      font-size: 10px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .news-body h3 {
+      color: var(--burgundy);
+      font-size: 15px;
+      line-height: 2;
+      margin-bottom: 12px;
+    }
+
+    .news-body p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 2.2;
+    }
+
+    .news-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--burgundy-mid);
+      font-size: 11px;
+    }
+
+    /* SCHOOL PROFILE */
+
+    .profile-section {
+      background: var(--burgundy);
+      color: var(--ivory);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .profile-visual {
+      min-height: 400px;
+      background:
+        linear-gradient(145deg,rgba(36,7,17,.1),rgba(36,7,17,.6)),
+        url('assets/images/school.jpg') center/cover;
+      border: 1px solid rgba(214,183,122,.4);
+      position: relative;
+    }
+
+    .profile-visual::after {
+      content: "HAJER";
+      position: absolute;
+      bottom: -30px;
+      left: -20px;
+      font-family: var(--font-en);
+      font-size: 85px;
+      color: rgba(214,183,122,.17);
+      font-weight: 700;
+    }
+
+    .profile-text h2 {
+      font-size: 35px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .profile-text h2 span {
+      color: var(--gold-light);
+    }
+
+    .profile-text p {
+      font-size: 12px;
+      color: #D4C4BE;
+      line-height: 2.8;
+      margin-bottom: 25px;
+    }
+
+    /* ACHIEVEMENTS */
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .achievement-card {
+      border: 1px solid var(--border);
+      padding: 35px 25px;
+      background: white;
+      text-align: center;
+      transition: .35s;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+    }
+
+    .achievement-icon {
+      font-size: 40px;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .achievement-card h3 {
+      color: var(--burgundy);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .achievement-card p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 2.2;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: #17050B;
+      color: #E9DED2;
+      padding: 65px 8% 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 55px;
+      padding-bottom: 45px;
+    }
+
+    .footer h3 {
+      color: var(--gold-light);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .footer p, .footer a {
+      color: #BEB0A8;
+      font-size: 11px;
+      line-height: 2.7;
+      display: block;
+    }
+
+    .footer a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(214,183,122,.2);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      color: #A99A90;
+      font-size: 10px;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* SCROLL REVEAL */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px) {
+      .nav { gap: 14px; }
+      .nav a { font-size: 10px; }
+      .hero-visual { opacity: .4; }
+      .quick-grid { grid-template-columns: repeat(2,1fr); }
+      .news-grid { grid-template-columns: repeat(2,1fr); }
+      .news-card:first-child { grid-column: span 2; }
+    }
+
+    @media(max-width:700px) {
+      .header {
+        height: 73px;
+        padding: 0 5%;
+      }
+
+      .brand-name { font-size: 20px; }
+
+      .menu-toggle { display: block; }
+
+      .header-action { display: none; }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 73px;
+        right: 0;
+        width: 100%;
+        background: #240711;
+        padding: 25px 7%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav.open { display: flex; }
+
+      .nav a {
+        padding: 15px 0;
+        font-size: 13px;
+        border-bottom: 1px solid rgba(214,183,122,.12);
+      }
+
+      .hero {
+        min-height: 660px;
+        padding: 70px 7%;
+      }
+
+      .hero h1 { font-size: 43px; }
+
+      .hero-visual {
+        width: 300px;
+        left: -100px;
+        opacity: .24;
+      }
+
+      .orb { width: 180px; height: 180px; }
+      .orbit { width: 260px; height: 100px; }
+      .orb-core { font-size: 65px; }
+
+      .hero-description { font-size: 12px; }
+
+      .section { padding: 70px 6%; }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .quick-grid { gap: 10px; }
+
+      .quick-card { padding: 22px 14px; }
+
+      .news-grid { grid-template-columns: 1fr; }
+
+      .news-card:first-child { grid-column: auto; }
+
+      .profile-grid { grid-template-columns: 1fr; gap: 35px; }
+
+      .profile-visual { min-height: 280px; }
+
+      .profile-text h2 { font-size: 28px; }
+
+      .achievement-grid { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+
+      .footer-bottom { flex-direction: column; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="top-line"></div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+  <a href="index.html" class="brand">
+    <div class="brand-mark"><span>H</span></div>
+    <div>
+      <div class="brand-name">HAJER</div>
+      <div class="brand-subtitle">GIRLS' HIGH SCHOOL</div>
+    </div>
+  </a>
+
+  <nav class="nav" id="mainNav">
+    <a href="index.html">خانه</a>
+    <a href="news.html">اخبار</a>
+    <a href="timetable.html">برنامه کلاسی</a>
+    <a href="events.html">رویدادها</a>
+    <a href="achievements.html">افتخارات</a>
+    <a href="gallery.html">گالری</a>
+    <a href="about.html">درباره هاجر</a>
+  </nav>
+
+  <a href="contact.html" class="header-action">ارتباط با مدرسه ↗</a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+
+</header>
+
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">WELCOME TO HAJER DIGITAL CAMPUS</div>
+
+    <h1>
+      آینده از
+      <span>اینجا آغاز می‌شود.</span>
+    </h1>
+
+    <p class="hero-description">
+      به دنیای مدرسه دخترانه هاجر خوش آمدید؛
+      جایی برای یادگیری، اندیشیدن، خلاقیت و ساختن آینده‌ای
+      سرشار از دانش و موفقیت.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="about.html" class="btn-primary">
+        کشف دنیای هاجر <span>←</span>
+      </a>
+
+      <a href="news.html" class="btn-outline">
+        آخرین اخبار مدرسه
+      </a>
+    </div>
+
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="orbit orbit-three"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="orbit"></div>
+    <div class="orb"></div>
+    <div class="orb-core">H</div>
+  </div>
+
+  <div class="hero-number">01</div>
+
+</section>
+
+
+<!-- ANNOUNCEMENT -->
+
+<div class="announcement">
+
+  <div class="announcement-label">اطلاعیه مهم</div>
+
+  <div class="announcement-text">
+    به سامانه دیجیتال مدرسه دخترانه هاجر خوش آمدید
+    ◆ اخبار و اطلاعیه‌های مدرسه را از این بخش دنبال کنید
+    ◆ همراه ما باشید
+  </div>
+
+</div>
+
+
+<!-- QUICK ACCESS -->
+
+<section class="section">
+
+  <div class="section-heading reveal">
+    <div>
+      <div class="section-kicker">EXPLORE HAJER</div>
+      <h2 class="section-title">دسترسی سریع</h2>
+      <p class="section-subtitle">
+        تمام بخش‌های موردنیاز مدرسه در یک فضای یکپارچه
+      </p>
+    </div>
+  </div>
+
+  <div class="quick-grid">
+
+    <a href="news.html" class="quick-card reveal">
+      <div class="quick-icon">✦</div>
+      <h3>اخبار و اطلاعیه‌ها</h3>
+      <p>جدیدترین اخبار، اطلاعیه‌ها و گزارش‌های مدرسه</p>
+    </a>
+
+    <a href="timetable.html" class="quick-card reveal">
+      <div class="quick-icon">▦</div>
+      <h3>برنامه کلاسی</h3>
+      <p>دسترسی به برنامه هفتگی کلاس‌ها و پایه‌ها</p>
+    </a>
+
+    <a href="events.html" class="quick-card reveal">
+      <div class="quick-icon">◇</div>
+      <h3>تقویم آموزشی</h3>
+      <p>برنامه امتحانات، رویدادها و مناسبت‌ها</p>
+    </a>
+
+    <a href="gallery.html" class="quick-card reveal">
+      <div class="quick-icon">▧</div>
+      <h3>گالری مدرسه</h3>
+      <p>تصاویر فعالیت‌ها، جشن‌ها و برنامه‌های هاجر</p>
+    </a>
+
+    <a href="achievements.html" class="quick-card reveal">
+      <div class="quick-icon">♛</div>
+      <h3>افتخارات</h3>
+      <p>موفقیت‌ها و دستاوردهای دانش‌آموزان</p>
+    </a>
+
+    <a href="library.html" class="quick-card reveal">
+      <div class="quick-icon">▤</div>
+      <h3>کتابخانه دیجیتال</h3>
+      <p>منابع آموزشی و فایل‌های موردنیاز دانش‌آموزان</p>
+    </a>
+
+    <a href="about.html" class="quick-card reveal">
+      <div class="quick-icon">⌂</div>
+      <h3>معرفی مدرسه</h3>
+      <p>آشنایی با تاریخچه، اهداف و امکانات هاجر</p>
+    </a>
+
+    <a href="contact.html" class="quick-card reveal">
+      <div class="quick-icon">⌖</div>
+      <h3>موقعیت و ارتباط</h3>
+      <p>اطلاعات تماس و نشانی مدرسه</p>
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- NEWS -->
+
+<section class="section news-section" id="news">
+
+  <div class="section-heading reveal">
+
+    <div>
+      <div class="section-kicker">LATEST STORIES</div>
+      <h2 class="section-title">تازه‌ترین اخبار هاجر</h2>
+      <p class="section-subtitle">
+        روایت لحظه‌های مهم و اتفاقات مدرسه
+      </p>
+    </div>
+
+    <a href="news.html" class="view-all">مشاهده آرشیو اخبار ←</a>
+
+  </div>
+
+  <div class="news-grid">
+
+    <article class="news-card reveal">
+
+      <div class="news-image">
+        <span class="news-category">علمی و آموزشی</span>
+        <img
+          src="assets/images/news-01.jpg"
+          alt="فعالیت‌های علمی مدرسه"
+          loading="lazy"
+          onerror="this.style.display='none'">
+      </div>
+
+      <div class="news-body">
+        <div class="news-date">اخبار مدرسه</div>
+        <h3>فعالیت‌ها و دستاوردهای علمی دانش‌آموزان هاجر</h3>
+        <p>
+          گزارش فعالیت‌های علمی، پژوهشی و آموزشی دانش‌آموزان
+          در مسیر کشف استعدادها و پرورش خلاقیت.
+        </p>
+        <a href="news.html" class="news-link">مشاهده خبر ←</a>
+      </div>
+
+    </article>
+
+
+    <article class="news-card reveal">
+
+      <div class="news-image">
+        <span class="news-category">فرهنگی</span>
+        <img
+          src="assets/images/news-02.jpg"
+          alt="برنامه فرهنگی مدرسه"
+          loading="lazy"
+          onerror="this.style.display='none'">
+      </div>
+
+      <div class="news-body">
+        <div class="news-date">رویدادهای مدرسه</div>
+        <h3>رویدادها و برنامه‌های فرهنگی هاجر</h3>
+        <p>
+          آشنایی با فعالیت‌ها و برنامه‌های فرهنگی
+          و اجتماعی مدرسه.
+        </p>
+        <a href="news.html" class="news-link">مشاهده خبر ←</a>
+      </div>
+
+    </article>
+
+
+    <article class="news-card reveal">
+
+      <div class="news-image">
+        <span class="news-category">افتخارات</span>
+        <img
+          src="assets/images/news-03.jpg"
+          alt="افتخارات مدرسه"
+          loading="lazy"
+          onerror="this.style.display='none'">
+      </div>
+
+      <div class="news-body">
+        <div class="news-date">دستاوردها</div>
+        <h3>درخشش استعدادهای دانش‌آموزی</h3>
+        <p>
+          معرفی تلاش‌ها، موفقیت‌ها و دستاوردهای
+          ارزشمند دانش‌آموزان.
+        </p>
+        <a href="achievements.html" class="news-link">مشاهده افتخارات ←</a>
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- SCHOOL PROFILE -->
+
+<section class="section profile-section">
+
+  <div class="profile-grid">
+
+    <div class="profile-visual reveal"></div>
+
+    <div class="profile-text reveal">
+
+      <div class="section-kicker">ABOUT HAJER</div>
+
+      <h2>
+        هاجر؛
+        <span>فراتر از یک مدرسه</span>
+      </h2>
+
+      <p>
+        مدرسه دخترانه هاجر فضایی برای رشد علمی،
+        پرورش استعدادها، تقویت خلاقیت و شکل‌گیری
+        شخصیت مستقل دانش‌آموزان است.
+
+        ما به اهمیت یادگیری، تجربه، همکاری و
+        آینده‌سازی باور داریم.
+      </p>
+
+      <a href="about.html" class="btn-primary">
+        بیشتر درباره هاجر بدانید ←
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section class="section">
+
+  <div class="section-heading reveal">
+    <div>
+      <div class="section-kicker">EXCELLENCE & HONOR</div>
+      <h2 class="section-title">مسیر درخشش و افتخار</h2>
+      <p class="section-subtitle">
+        بستری برای معرفی توانایی‌ها و دستاوردهای دانش‌آموزان
+      </p>
+    </div>
+
+    <a href="achievements.html" class="view-all">تالار افتخارات ←</a>
+  </div>
+
+  <div class="achievement-grid">
+
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">♛</div>
+      <h3>موفقیت‌های علمی</h3>
+      <p>معرفی رتبه‌ها، پژوهش‌ها و دستاوردهای علمی</p>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">✧</div>
+      <h3>فعالیت‌های هنری</h3>
+      <p>نمایش خلاقیت‌ها و استعدادهای هنری</p>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">◇</div>
+      <h3>مهارت و نوآوری</h3>
+      <p>معرفی پروژه‌های فناورانه و مهارت‌آموزی</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+</main>
+
+<footer class="footer">
+
+  <div class="footer-grid">
+
+    <div>
+      <h3 class="brand-name">HAJER</h3>
+      <p>
+        مدرسه دخترانه هاجر؛
+        بستری برای یادگیری، خلاقیت،
+        رشد و ساختن آینده‌ای روشن.
+      </p>
+    </div>
+
+    <div>
+      <h3>دسترسی سریع</h3>
+      <a href="news.html">اخبار و اطلاعیه‌ها</a>
+      <a href="timetable.html">برنامه کلاسی</a>
+      <a href="gallery.html">گالری تصاویر</a>
+      <a href="library.html">کتابخانه دیجیتال</a>
+    </div>
+
+    <div>
+      <h3>ارتباط با هاجر</h3>
+      <a href="contact.html">اطلاعات تماس</a>
+      <a href="contact.html">موقعیت مدرسه</a>
+      <a href="about.html">درباره ما</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© HAJER DIGITAL SCHOOL</span>
+    <span>طراحی و توسعه با هدف ارتقای تجربه آموزشی</span>
+  </div>
+
+</footer>
+
+
+<script>
+  // MOBILE NAVIGATION
+
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.textContent = isOpen ? '×' : '☰';
+  });
+
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuToggle.textContent = '☰';
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+
+  // SCROLL REVEAL
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+  });
+
+
+  // GSAP ANIMATIONS
+
+  if (window.gsap) {
+    gsap.from('.hero-content > *', {
+      opacity: 0,
+      y: 35,
+      duration: 1,
+      stagger: 0.16,
+      ease: 'power3.out'
+    });
+
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+  }
+
+
+  // THREE.JS AVAILABILITY
+
+  // The hero currently uses CSS 3D artwork.
+  // Three.js will be used for advanced 3D scenes
+  // in the dedicated visual effects implementation.
+
+  console.log('HAJER DIGITAL SCHOOL initialized.');
+</script>
+
+</body>
+</html>
