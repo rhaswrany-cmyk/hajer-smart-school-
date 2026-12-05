@@ -1,0 +1,1264 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#240711">
+  <meta name="description" content="گالری تصاویر و خاطرات دبیرستان دخترانه هاجر">
+  <title>گالری تصاویر | دبیرستان دخترانه هاجر</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --wine: #240711;
+      --wine2: #3B0B1D;
+      --wine3: #64152F;
+      --gold: #B18A45;
+      --gold-light: #D6B77A;
+      --cream: #F1EBDD;
+      --paper: #FAF7F0;
+      --ink: #171313;
+      --muted: #82766D;
+      --white: #fff;
+      --border: rgba(177,138,69,.23);
+      --shadow: 0 20px 60px rgba(36,7,17,.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: 'Estedad', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--wine3);
+      color: white;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 82px;
+      background: rgba(36,7,17,.97);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(214,183,122,.25);
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: min(1320px, 92%);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      font-size: 19px;
+      transform: rotate(45deg);
+    }
+
+    .brand-mark i {
+      transform: rotate(-45deg);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    .brand-text small {
+      color: var(--gold-light);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: rgba(255,255,255,.77);
+      font-size: 12px;
+    }
+
+    .nav-links a {
+      transition: .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-light);
+    }
+
+    .nav-contact {
+      padding: 11px 20px;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      transition: .3s;
+    }
+
+    .nav-contact:hover {
+      background: var(--gold);
+      color: var(--wine);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 22px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 470px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(36,7,17,.94), rgba(36,7,17,.72)),
+        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1900&q=85') center/cover;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(214,183,122,.2);
+      border-radius: 50%;
+      left: -180px;
+      top: -160px;
+      box-shadow: 0 0 0 40px rgba(214,183,122,.035),
+                  0 0 0 90px rgba(214,183,122,.025);
+    }
+
+    .hero::after {
+      content: "HAJER";
+      position: absolute;
+      left: 4%;
+      bottom: -40px;
+      font-size: clamp(90px, 18vw, 240px);
+      font-weight: 900;
+      color: rgba(255,255,255,.035);
+      letter-spacing: 15px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      width: min(1320px, 90%);
+      margin: auto;
+      position: relative;
+      z-index: 2;
+      padding: 75px 0;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 82px);
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero-description {
+      max-width: 550px;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+      line-height: 2.4;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-top: 38px;
+      flex-wrap: wrap;
+    }
+
+    .hero-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 26px;
+      background: var(--gold);
+      color: var(--wine);
+      font-size: 12px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .hero-button:hover {
+      background: var(--gold-light);
+      transform: translateY(-4px);
+    }
+
+    .hero-note {
+      color: rgba(255,255,255,.6);
+      font-size: 11px;
+    }
+
+    /* PAGE INTRO */
+
+    .section {
+      width: min(1320px, 90%);
+      margin: auto;
+    }
+
+    .intro {
+      padding: 85px 0 35px;
+      text-align: center;
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 13px;
+    }
+
+    .section-title {
+      color: var(--wine);
+      font-size: clamp(27px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.6;
+    }
+
+    .section-description {
+      max-width: 650px;
+      margin: 12px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.3;
+    }
+
+    .gold-line {
+      width: 65px;
+      height: 2px;
+      background: var(--gold);
+      margin: 20px auto;
+    }
+
+    /* FEATURED */
+
+    .featured {
+      padding: 35px 0 70px;
+    }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      min-height: 360px;
+      background: var(--wine);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .featured-image {
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s;
+    }
+
+    .featured-card:hover .featured-image img {
+      transform: scale(1.05);
+    }
+
+    .featured-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,.35), transparent 60%);
+    }
+
+    .featured-content {
+      padding: clamp(30px, 5vw, 65px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: white;
+    }
+
+    .featured-tag {
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .featured-content h2 {
+      font-size: clamp(25px, 3vw, 37px);
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    .featured-content p {
+      color: rgba(255,255,255,.67);
+      font-size: 12px;
+      line-height: 2.4;
+    }
+
+    .featured-meta {
+      margin-top: 28px;
+      display: flex;
+      gap: 22px;
+      color: var(--gold-light);
+      font-size: 11px;
+    }
+
+    /* GALLERY TOOLBAR */
+
+    .gallery-section {
+      padding: 45px 0 100px;
+    }
+
+    .gallery-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 40px 0 25px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 17px;
+      font-size: 11px;
+      transition: .3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--wine);
+      color: var(--gold-light);
+      border-color: var(--wine);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--gold);
+      padding: 10px 5px;
+      min-width: 220px;
+      color: var(--gold);
+    }
+
+    .search-box input {
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: var(--wine);
+      width: 100%;
+      font-size: 12px;
+    }
+
+    .search-box input::placeholder {
+      color: #a99c8e;
+    }
+
+    /* PHOTO GRID */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 230px;
+      gap: 16px;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      background: #e4d9c9;
+      cursor: pointer;
+      isolation: isolate;
+      animation: fadeUp .7s both;
+    }
+
+    .photo-card.tall {
+      grid-row: span 2;
+    }
+
+    .photo-card.wide {
+      grid-column: span 2;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.09);
+    }
+
+    .photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(36,7,17,.85), transparent 65%);
+      opacity: .8;
+      transition: .4s;
+      z-index: 1;
+    }
+
+    .photo-card:hover::after {
+      opacity: 1;
+    }
+
+    .photo-info {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      padding: 20px;
+      color: white;
+      z-index: 2;
+      transform: translateY(8px);
+      transition: .4s;
+    }
+
+    .photo-card:hover .photo-info {
+      transform: translateY(0);
+    }
+
+    .photo-info small {
+      color: var(--gold-light);
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .photo-info h3 {
+      font-size: 15px;
+      margin-top: 5px;
+    }
+
+    .photo-open {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      width: 37px;
+      height: 37px;
+      border: 1px solid rgba(255,255,255,.6);
+      color: white;
+      display: grid;
+      place-items: center;
+      z-index: 3;
+      opacity: 0;
+      transform: scale(.8);
+      transition: .3s;
+    }
+
+    .photo-card:hover .photo-open {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .no-results i {
+      font-size: 35px;
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    /* LIGHTBOX */
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15,4,8,.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      backdrop-filter: blur(15px);
+    }
+
+    .lightbox.show {
+      display: flex;
+      animation: fadeIn .3s;
+    }
+
+    .lightbox-content {
+      max-width: 1000px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      box-shadow: 0 20px 80px rgba(0,0,0,.5);
+    }
+
+    .lightbox-caption {
+      color: var(--gold-light);
+      font-size: 13px;
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+      background: transparent;
+      border: 1px solid rgba(214,183,122,.5);
+      color: white;
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      transition: .3s;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: var(--gold);
+      color: var(--wine);
+    }
+
+    .lightbox-close {
+      top: 25px;
+      left: 25px;
+    }
+
+    .lightbox-prev {
+      right: 25px;
+      top: 50%;
+    }
+
+    .lightbox-next {
+      left: 25px;
+      top: 50%;
+    }
+
+    /* QUOTE */
+
+    .memory-quote {
+      background: var(--cream);
+      padding: 75px 20px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .memory-quote i {
+      color: var(--gold);
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .memory-quote h2 {
+      max-width: 750px;
+      margin: auto;
+      font-size: clamp(21px, 3vw, 32px);
+      line-height: 2;
+      color: var(--wine);
+      font-weight: 700;
+    }
+
+    .memory-quote p {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--wine);
+      color: white;
+      padding: 65px 0 25px;
+    }
+
+    .footer-inner {
+      width: min(1320px, 90%);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+    }
+
+    .footer-about p {
+      color: rgba(255,255,255,.6);
+      font-size: 12px;
+      line-height: 2.4;
+      max-width: 370px;
+      margin-top: 20px;
+    }
+
+    .footer-col h3 {
+      color: var(--gold-light);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+      margin: 12px 0;
+      transition: .3s;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold-light);
+      padding-right: 5px;
+    }
+
+    .footer-bottom {
+      width: min(1320px, 90%);
+      margin: 45px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,.45);
+      font-size: 10px;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .nav-links { gap: 14px; font-size: 10px; }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .navbar { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav-contact { display: none; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        left: 0;
+        background: var(--wine);
+        padding: 20px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-links.open { display: flex; }
+
+      .hero { min-height: 430px; }
+      .hero-content { padding: 65px 0; }
+      .hero-description { font-size: 12px; }
+
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-image { min-height: 240px; }
+      .featured-content { padding: 30px; }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 180px;
+        gap: 10px;
+      }
+
+      .photo-card.tall { grid-row: span 2; }
+      .photo-card.wide { grid-column: span 2; }
+
+      .photo-info { padding: 12px; }
+      .photo-info h3 { font-size: 12px; }
+
+      .gallery-toolbar { align-items: stretch; }
+      .filters { gap: 7px; }
+      .filter-btn { padding: 8px 11px; font-size: 10px; }
+      .search-box { width: 100%; }
+
+      .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+      .lightbox { padding: 15px; }
+      .lightbox-prev { right: 8px; }
+      .lightbox-next { left: 8px; }
+      .lightbox-close { top: 10px; left: 10px; }
+    }
+
+    @media (max-width: 380px) {
+      .gallery-grid { grid-auto-rows: 150px; }
+      .photo-info h3 { font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="nav-inner">
+
+      <a href="index.html" class="brand">
+        <div class="brand-mark"><i class="fa-solid fa-crown"></i></div>
+        <div class="brand-text">
+          <strong>HAJER</strong>
+          <small>DIGITAL SCHOOL</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">خانه</a>
+        <a href="news.html">اخبار</a>
+        <a href="about.html">درباره مدرسه</a>
+        <a href="timetable.html">برنامه کلاسی</a>
+        <a href="events.html">رویدادها</a>
+        <a href="achievements.html">افتخارات</a>
+        <a href="gallery.html" class="active">گالری</a>
+      </nav>
+
+      <a href="contact.html" class="nav-contact">ارتباط با ما</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">HAJER VISUAL ARCHIVE · 2026</div>
+
+      <h1>
+        روایت تصویری<br>
+        <span>خاطرات هاجر</span>
+      </h1>
+
+      <p class="hero-description">
+        هر تصویر، بخشی از داستان ماست؛
+        داستان تلاش، یادگیری، دوستی، خلاقیت و لحظه‌هایی که در تاریخ هاجر ماندگار می‌شوند.
+      </p>
+
+      <div class="hero-bottom">
+        <a href="#gallery" class="hero-button">
+          مشاهده گالری
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <span class="hero-note">A COLLECTION OF OUR MEMORIES</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro section reveal">
+    <div class="section-label">THE HAJER EXPERIENCE</div>
+    <h2 class="section-title">لحظه‌هایی که ماندگار می‌شوند</h2>
+    <div class="gold-line"></div>
+    <p class="section-description">
+      از روزهای پرشور مدرسه تا جشنواره‌ها، مسابقات، فعالیت‌های علمی و هنری؛
+      اینجا مجموعه‌ای از لحظه‌های ارزشمند جامعه هاجر را می‌بینید.
+    </p>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="featured section reveal">
+    <div class="featured-card">
+      <div class="featured-image">
+        <img
+          src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85"
+          alt="فضای آموزشی"
+        >
+      </div>
+
+      <div class="featured-content">
+        <div class="featured-tag">✦ FEATURED COLLECTION</div>
+        <h2>از کلاس درس تا افق‌های بزرگ‌تر</h2>
+        <p>
+          مدرسه تنها جایی برای آموختن نیست؛
+          جایی است برای کشف توانایی‌ها، ساختن دوستی‌ها و خلق آینده‌ای روشن‌تر.
+        </p>
+
+        <div class="featured-meta">
+          <span><i class="fa-regular fa-images"></i> مجموعه منتخب</span>
+          <span><i class="fa-solid fa-star"></i> خاطرات هاجر</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section section" id="gallery">
+
+    <div class="section-label reveal">EXPLORE OUR WORLD</div>
+    <h2 class="section-title reveal">گالری تصاویر</h2>
+    <p class="section-description reveal" style="margin-right:0">
+      مجموعه تصاویر فعالیت‌ها و رویدادهای دبیرستان دخترانه هاجر
+    </p>
+
+    <div class="gallery-toolbar reveal">
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">همه تصاویر</button>
+        <button class="filter-btn" data-filter="education">آموزشی</button>
+        <button class="filter-btn" data-filter="events">مراسم و رویدادها</button>
+        <button class="filter-btn" data-filter="science">علمی و پژوهشی</button>
+        <button class="filter-btn" data-filter="culture">فرهنگی و هنری</button>
+        <button class="filter-btn" data-filter="sports">ورزشی</button>
+      </div>
+
+      <label class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="gallerySearch" type="search" placeholder="جست‌وجو در تصاویر...">
+      </label>
+
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+
+      <!-- تصاویر نمونه: بعداً با تصاویر واقعی مدرسه جایگزین شوند -->
+
+      <article class="photo-card tall" data-category="education" data-title="فضای آموزشی مدرسه">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=85" alt="فضای آموزشی" loading="lazy">
+        <button class="photo-open" aria-label="نمایش تصویر"><i class="fa-solid fa-expand"></i></button>
+        <div class="photo-info">
+          <small>EDUCATION</small>
+          <h3>فضای آموزشی هاجر</h3>
+        </div>
+      </article>
+
+      <article class="photo-card" data-category="events" data-title="مراسم مدرسه">
+        <img src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe?auto=format&fit=crop&w=900&q=85" alt="مراسم" loading="lazy">
+        <button class="photo-open" aria-label="نمایش تصویر"><i class="fa-solid fa-expand"></i></button>
+        <div class="photo-info">
+          <small>EVENTS</small>
+          <h3>مراسم و مناسبت‌ها</h3>
+        </div>
+      </article>
+
+      <article class="photo-card" data-category="science" data-title="پژوهش و آزمایش">
+        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=85" alt="پژوهش علمی" loading="lazy">
+        <button class="photo-open" aria-label="نمایش تصویر"><i class="fa-solid fa-expand"></i></button>
+        <div class="photo-info">
+          <small>SCIENCE</small>
+          <h3>جهان پژوهش و کشف</h3>
+        </div>
+      </article>
+
+      <article class="photo-card tall" data-category="culture" data-title="فعالیت‌های هنری">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=85" alt="فعالیت هنری" loading="lazy">
+        <button class="photo-open" aria-label="نمایش تصویر"><i class="fa-solid fa-expand"></i></button>
+        <div class="photo-info">
+          <small>ART & CULTURE</small>
+          <h3>هنر، خلاقیت و فرهنگ</h3>
+        </div>
+      </article>
+
+      <article class="photo-card" data-category="sports" data-title="فعالیت ورزشی">
+        <img src="https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=900&q=85" alt="ورزش" loading="lazy">
+        <button class="photo-open" aria-label="نمایش تصویر"><i class="fa-solid fa-expand"></i></button>
+        <div class="photo-info">
+          <small>SPORTS</small>
+          <h3>نشاط و فعالیت ورزشی</h3>
+        </div>
+      </article>
+
+      <article class="photo-card wide" data-category="education" data-title="یادگیری و همکاری">
+        <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1200&q=85" alt="یادگیری گروهی" loading="lazy">
+        <button class="photo-open" aria-label="نمایش تصویر"><i class="fa-solid fa-expand"></i></button>
+        <div class="photo-info">
+          <small>LEARNING</small>
+          <h3>یادگیری در کنار یکدیگر</h3>
+        </div>
+      </article>
+
+      <article class="photo-card" data-category="science" data-title="تجربه علمی">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=85" alt="تجربه علمی" loading="lazy">
+        <button class="photo-open" aria-label="نمایش تصویر"><i class="fa-solid fa-expand"></i></button>
+        <div class="photo-info">
+          <small>DISCOVERY</small>
+          <h3>تجربه‌های تازه</h3>
+        </div>
+      </article>
+
+      <article class="photo-card" data-category="culture" data-title="کتاب و مطالعه">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85" alt="کتابخانه" loading="lazy">
+        <button class="photo-open" aria-label="نمایش تصویر"><i class="fa-solid fa-expand"></i></button>
+        <div class="photo-info">
+          <small>LIBRARY</small>
+          <h3>جهان کتاب و دانایی</h3>
+        </div>
+      </article>
+
+      <div class="no-results" id="noResults">
+        <i class="fa-regular fa-image"></i>
+        <p>تصویری با این مشخصات پیدا نشد.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="memory-quote">
+    <i class="fa-solid fa-quote-right"></i>
+    <h2>
+      بعضی لحظه‌ها فقط اتفاق نمی‌افتند؛
+      آن‌ها به خاطره تبدیل می‌شوند و برای همیشه بخشی از ما می‌مانند.
+    </h2>
+    <p>HAJER · MEMORIES THAT MATTER</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+
+      <div class="footer-about">
+        <a href="index.html" class="brand">
+          <div class="brand-mark"><i class="fa-solid fa-crown"></i></div>
+          <div class="brand-text">
+            <strong>HAJER</strong>
+            <small>DIGITAL SCHOOL</small>
+          </div>
+        </a>
+
+        <p>
+          دبیرستان دخترانه هاجر؛ بستری برای رشد، یادگیری،
+          خلاقیت و ساختن آینده‌ای روشن.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>دسترسی سریع</h3>
+        <a href="index.html">صفحه اصلی</a>
+        <a href="news.html">اخبار مدرسه</a>
+        <a href="events.html">رویدادها</a>
+        <a href="achievements.html">افتخارات</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>بخش‌های مدرسه</h3>
+        <a href="gallery.html">گالری تصاویر</a>
+        <a href="library.html">کتابخانه دیجیتال</a>
+        <a href="about.html">درباره هاجر</a>
+        <a href="contact.html">ارتباط با ما</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 HAJER DIGITAL SCHOOL</span>
+      <span>طراحی و توسعه با هدف ساخت تجربه‌ای نوین از مدرسه</span>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="نمایش تصویر">
+    <button class="lightbox-close" id="lightboxClose" aria-label="بستن">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="تصویر قبلی">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div class="lightbox-content">
+      <img class="lightbox-image" id="lightboxImage" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <button class="lightbox-next" id="lightboxNext" aria-label="تصویر بعدی">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+  </div>
+
+  <script>
+    // MOBILE MENU
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+
+      const icon = menuToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.querySelector('i').className = 'fa-solid fa-bars';
+      });
+    });
+
+    // GALLERY FILTER
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryCards = [...document.querySelectorAll('.photo-card')];
+    const searchInput = document.getElementById('gallerySearch');
+    const noResults = document.getElementById('noResults');
+
+    let activeCategory = 'all';
+
+    function filterGallery() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      galleryCards.forEach(card => {
+        const category = card.dataset.category;
+        const title = card.dataset.title.toLowerCase();
+
+        const categoryMatch =
+          activeCategory === 'all' || category === activeCategory;
+
+        const searchMatch =
+          title.includes(searchTerm) ||
+          category.toLowerCase().includes(searchTerm);
+
+        const show = categoryMatch && searchMatch;
+
+        card.style.display = show ? '' : 'none';
+
+        if (show) visibleCount++;
+      });
+
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        activeCategory = button.dataset.filter;
+        filterGallery();
+      });
+    });
+
+    searchInput.addEventListener('input', filterGallery);
+
+    // LIGHTBOX
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    const closeButton = document.getElementById('lightboxClose');
+    const prevButton = document.getElementById('lightboxPrev');
+    const nextButton = document.getElementById('lightboxNext');
+
+    let currentIndex = 0;
+    let visibleCards = [];
+
+    function updateVisibleCards() {
+      visibleCards = galleryCards.filter(card => card.style.display !== 'none');
+    }
+
+    function openLightbox(card) {
+      updateVisibleCards();
+
+      currentIndex = visibleCards.indexOf(card);
+
+      if (currentIndex < 0) return;
+
+      showLightboxImage();
+      lightbox.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      closeButton.focus();
+    }
+
+    function showLightboxImage() {
+      const card = visibleCards[currentIndex];
+      if (!card) return;
+
+      const image = card.querySelector('img');
+      const title = card.dataset.title;
+
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      lightboxCaption.textContent = title;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function changeImage(direction) {
+      if (!visibleCards.length) return;
+
+      currentIndex =
+        (currentIndex + direction + visibleCards.length) % visibleCards.length;
+
+      showLightboxImage();
+    }
+
+    galleryCards.forEach(card => {
+      card.addEventListener('click', () => openLightbox(card));
+    });
+
+    closeButton.addEventListener('click', closeLightbox);
+    prevButton.addEventListener('click', () => changeImage(-1));
+    nextButton.addEventListener('click', () => changeImage(1));
+
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (!lightbox.classList.contains('show')) return;
+
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowRight') changeImage(-1);
+      if (event.key === 'ArrowLeft') changeImage(1);
+    });
+
+    // REVEAL ANIMATIONS
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      revealObserver.observe(element);
+    });
+
+  </script>
+
+</body>
+</html>
