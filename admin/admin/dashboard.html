@@ -1,0 +1,1711 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#240711">
+  <meta name="description" content="داشبورد مدیریت مدرسه هاجر">
+  <title>داشبورد مدیریت | HAJAR DIGITAL SCHOOL</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --wine: #240711;
+      --wine-light: #3B0B1D;
+      --burgundy: #64152F;
+      --burgundy-soft: #812641;
+      --gold: #B18A45;
+      --gold-light: #D6B77A;
+      --cream: #F1EBDD;
+      --paper: #FAF7F0;
+      --white: #FFFFFF;
+      --charcoal: #171313;
+      --text: #352A2B;
+      --muted: #96888A;
+      --border: #EAE2D7;
+      --green: #537D66;
+      --red: #B44B57;
+      --shadow: 0 8px 30px rgba(36,7,17,.055);
+      --sidebar-width: 265px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Estedad', sans-serif;
+      background: #F7F5F0;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #240711, #310A19 70%, #1B060E);
+      color: var(--cream);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: .35s ease;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #704052 transparent;
+    }
+
+    .sidebar-brand {
+      padding: 28px 23px 25px;
+      border-bottom: 1px solid rgba(214,183,122,.16);
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border-radius: 14px 4px 14px 4px;
+      transform: rotate(-4deg);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: Georgia, serif;
+      color: var(--gold-light);
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .brand-subtitle {
+      color: rgba(241,235,221,.55);
+      font-size: 8px;
+      letter-spacing: 1.5px;
+      margin-top: 5px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .sidebar-section {
+      padding: 23px 17px 7px;
+      color: rgba(214,183,122,.55);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0 12px;
+    }
+
+    .nav-item {
+      margin-bottom: 5px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      color: rgba(241,235,221,.7);
+      font-size: 11px;
+      transition: .25s;
+      position: relative;
+      border: 1px solid transparent;
+      width: 100%;
+      background: transparent;
+      text-align: right;
+    }
+
+    .nav-link i {
+      width: 19px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--gold-light);
+    }
+
+    .nav-link:hover {
+      background: rgba(255,255,255,.065);
+      color: white;
+    }
+
+    .nav-link.active {
+      background: linear-gradient(100deg, rgba(177,138,69,.19), rgba(177,138,69,.06));
+      border-color: rgba(177,138,69,.23);
+      color: var(--gold-light);
+    }
+
+    .nav-link.active::before {
+      content: "";
+      position: absolute;
+      right: -12px;
+      width: 3px;
+      height: 22px;
+      border-radius: 5px 0 0 5px;
+      background: var(--gold-light);
+    }
+
+    .nav-count {
+      margin-right: auto;
+      background: rgba(214,183,122,.16);
+      color: var(--gold-light);
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 9px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 17px 15px 20px;
+      border-top: 1px solid rgba(214,183,122,.15);
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px;
+      background: rgba(255,255,255,.055);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .profile-avatar {
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--wine);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .profile-info strong {
+      display: block;
+      font-size: 10px;
+      color: var(--cream);
+    }
+
+    .profile-info span {
+      display: block;
+      color: rgba(241,235,221,.5);
+      font-size: 9px;
+      margin-top: 4px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(214,183,122,.18);
+      border-radius: 8px;
+      color: #E9C9C9;
+      padding: 11px;
+      font-size: 10px;
+      transition: .25s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(180,75,87,.16);
+      border-color: rgba(180,75,87,.4);
+    }
+
+    .logout-btn i {
+      margin-left: 8px;
+    }
+
+    /* MAIN */
+
+    .main {
+      margin-right: var(--sidebar-width);
+      min-height: 100vh;
+      transition: .35s;
+    }
+
+    .topbar {
+      height: 78px;
+      background: rgba(255,255,255,.93);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 35px;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      backdrop-filter: blur(15px);
+    }
+
+    .topbar-right,
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: white;
+      color: var(--wine);
+    }
+
+    .page-heading h1 {
+      font-size: 16px;
+      color: var(--wine);
+      font-weight: 800;
+    }
+
+    .page-heading p {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .top-date {
+      font-size: 10px;
+      color: #8C7D7E;
+      padding-left: 18px;
+      border-left: 1px solid var(--border);
+    }
+
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--wine);
+      position: relative;
+      transition: .25s;
+    }
+
+    .icon-button:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      background: var(--red);
+      border: 1px solid white;
+      border-radius: 50%;
+    }
+
+    .view-site {
+      background: var(--wine);
+      color: var(--cream);
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 10px;
+      transition: .25s;
+    }
+
+    .view-site:hover {
+      background: var(--burgundy);
+      transform: translateY(-2px);
+    }
+
+    .view-site i {
+      margin-left: 7px;
+      color: var(--gold-light);
+    }
+
+    /* CONTENT */
+
+    .content {
+      padding: 30px 35px 45px;
+      max-width: 1600px;
+      margin: auto;
+    }
+
+    .welcome-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(214,183,122,.2), transparent 25%),
+        linear-gradient(110deg, #240711, #4B1027 65%, #64152F);
+      color: var(--cream);
+      border-radius: 15px;
+      padding: 29px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(36,7,17,.13);
+      margin-bottom: 28px;
+    }
+
+    .welcome-banner::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(214,183,122,.15);
+      border-radius: 50%;
+      left: -100px;
+      top: -160px;
+    }
+
+    .welcome-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-text .small {
+      font-size: 10px;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-text h2 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.9;
+    }
+
+    .welcome-text p {
+      font-size: 11px;
+      color: rgba(241,235,221,.68);
+      margin-top: 8px;
+    }
+
+    .welcome-decoration {
+      position: relative;
+      z-index: 1;
+      width: 95px;
+      height: 95px;
+      border: 1px solid rgba(214,183,122,.35);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      font-size: 35px;
+      flex-shrink: 0;
+    }
+
+    /* STATS */
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .section-heading h2 {
+      color: var(--wine);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .section-heading p {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .section-heading .view-all {
+      color: var(--burgundy);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 19px;
+      box-shadow: var(--shadow);
+      transition: .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 13px 35px rgba(36,7,17,.09);
+      border-color: rgba(177,138,69,.5);
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: #F5EFE4;
+      color: var(--gold);
+      font-size: 17px;
+    }
+
+    .stat-trend {
+      font-size: 9px;
+      color: var(--green);
+      background: #EDF4EF;
+      padding: 5px 8px;
+      border-radius: 5px;
+    }
+
+    .stat-card h3 {
+      font-size: 26px;
+      color: var(--wine);
+      margin-top: 17px;
+      font-weight: 800;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .stat-card p {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .stat-card .stat-footer {
+      border-top: 1px solid #F0EBE4;
+      margin-top: 15px;
+      padding-top: 12px;
+      color: #9C9090;
+      font-size: 9px;
+    }
+
+    /* GRID */
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 19px;
+      margin-bottom: 25px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 21px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 21px;
+    }
+
+    .panel-header h3 {
+      font-size: 12px;
+      color: var(--wine);
+      font-weight: 800;
+    }
+
+    .panel-header p {
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .period-select {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 9px;
+      color: #716164;
+      outline: none;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 245px;
+    }
+
+    /* QUICK ACTIONS */
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .quick-action {
+      border: 1px solid var(--border);
+      background: #FEFDFB;
+      border-radius: 10px;
+      padding: 17px 12px;
+      text-align: right;
+      transition: .25s;
+      color: var(--text);
+    }
+
+    .quick-action:hover {
+      border-color: var(--gold);
+      background: #FCF8F0;
+      transform: translateY(-3px);
+    }
+
+    .quick-action i {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: #F4ECDE;
+      color: var(--gold);
+      border-radius: 9px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .quick-action strong {
+      display: block;
+      font-size: 10px;
+      color: var(--wine);
+    }
+
+    .quick-action span {
+      display: block;
+      font-size: 8px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* TABLE */
+
+    .table-panel {
+      margin-bottom: 25px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 570px;
+    }
+
+    th {
+      text-align: right;
+      padding: 13px 12px;
+      font-size: 9px;
+      color: #9A8C8C;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      background: #FDFBF7;
+    }
+
+    td {
+      padding: 14px 12px;
+      font-size: 10px;
+      color: #5D5051;
+      border-bottom: 1px solid #F1ECE5;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .article-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .article-thumb {
+      width: 37px;
+      height: 37px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #E9D7B5, #B18A45);
+      display: grid;
+      place-items: center;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .article-cell strong {
+      display: block;
+      color: var(--wine);
+      font-size: 10px;
+    }
+
+    .article-cell span {
+      display: block;
+      color: var(--muted);
+      font-size: 8px;
+      margin-top: 4px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .status.published {
+      background: #EDF4EF;
+      color: #4F7C60;
+    }
+
+    .status.draft {
+      background: #F8F0DF;
+      color: #A17A32;
+    }
+
+    .status.pending {
+      background: #FCEDEE;
+      color: #A64E58;
+    }
+
+    /* ACTIVITY */
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 19px;
+    }
+
+    .activity-list {
+      list-style: none;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 13px;
+      padding: 12px 0;
+      border-bottom: 1px solid #F2ECE5;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #F5EFE4;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .activity-info strong {
+      display: block;
+      font-size: 10px;
+      color: var(--wine);
+      line-height: 1.9;
+    }
+
+    .activity-info span {
+      display: block;
+      font-size: 8px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* SYSTEM STATUS */
+
+    .system-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid #F1ECE5;
+      font-size: 10px;
+      gap: 10px;
+    }
+
+    .system-item:last-child {
+      border: none;
+    }
+
+    .system-item span:first-child {
+      color: #77696A;
+    }
+
+    .system-value {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 9px;
+    }
+
+    .system-value.demo {
+      color: #A17A32;
+    }
+
+    .system-value i {
+      font-size: 8px;
+      margin-left: 5px;
+    }
+
+    .footer {
+      padding: 24px 0 0;
+      text-align: center;
+      color: #A69A98;
+      font-size: 9px;
+    }
+
+    .footer strong {
+      color: var(--burgundy);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* TOAST */
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      background: var(--wine);
+      color: var(--cream);
+      padding: 14px 20px;
+      border-radius: 9px;
+      font-size: 11px;
+      box-shadow: var(--shadow);
+      z-index: 3000;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .3s;
+      pointer-events: none;
+      max-width: calc(100vw - 40px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 900;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1150px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .content {
+        padding: 25px 22px;
+      }
+
+      .topbar {
+        padding: 0 22px;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .sidebar {
+        transform: translateX(100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .mobile-overlay.show {
+        display: block;
+      }
+
+      .main {
+        margin-right: 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .dashboard-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .topbar {
+        height: 67px;
+        padding: 0 13px;
+      }
+
+      .topbar-right,
+      .topbar-left {
+        gap: 9px;
+      }
+
+      .page-heading h1 {
+        font-size: 12px;
+      }
+
+      .page-heading p,
+      .top-date {
+        display: none;
+      }
+
+      .view-site {
+        padding: 10px;
+        font-size: 9px;
+      }
+
+      .content {
+        padding: 20px 13px 30px;
+      }
+
+      .welcome-banner {
+        padding: 22px 18px;
+      }
+
+      .welcome-text h2 {
+        font-size: 17px;
+      }
+
+      .welcome-text p {
+        font-size: 9px;
+        line-height: 2;
+      }
+
+      .welcome-decoration {
+        width: 60px;
+        height: 60px;
+        font-size: 23px;
+      }
+
+      .stats-grid {
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 13px;
+      }
+
+      .stat-card h3 {
+        font-size: 21px;
+      }
+
+      .stat-card p {
+        font-size: 9px;
+      }
+
+      .stat-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+      }
+
+      .stat-trend {
+        font-size: 8px;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+
+      .quick-action {
+        padding: 13px 10px;
+      }
+
+      .chart-wrap {
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-mark">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+
+      <div>
+        <div class="brand-name">HAJAR</div>
+        <div class="brand-subtitle">DIGITAL SCHOOL</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">MAIN MENU</div>
+
+    <ul class="nav-list">
+
+      <li class="nav-item">
+        <a href="dashboard.html" class="nav-link active">
+          <i class="fa-solid fa-border-all"></i>
+          <span>داشبورد اصلی</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a href="../news.html" class="nav-link">
+          <i class="fa-regular fa-newspaper"></i>
+          <span>مدیریت اخبار</span>
+          <span class="nav-count">۱۲</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a href="../events.html" class="nav-link">
+          <i class="fa-regular fa-calendar-days"></i>
+          <span>رویدادها</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a href="../achievements.html" class="nav-link">
+          <i class="fa-solid fa-trophy"></i>
+          <span>افتخارات</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a href="../gallery.html" class="nav-link">
+          <i class="fa-regular fa-images"></i>
+          <span>گالری تصاویر</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a href="../library.html" class="nav-link">
+          <i class="fa-solid fa-book-open"></i>
+          <span>کتابخانه دیجیتال</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a href="../timetable.html" class="nav-link">
+          <i class="fa-solid fa-table-cells-large"></i>
+          <span>برنامه هفتگی</span>
+        </a>
+      </li>
+
+    </ul>
+
+    <div class="sidebar-section">SITE MANAGEMENT</div>
+
+    <ul class="nav-list">
+
+      <li class="nav-item">
+        <button class="nav-link" data-action="users">
+          <i class="fa-solid fa-users"></i>
+          <span>مدیریت کاربران</span>
+        </button>
+      </li>
+
+      <li class="nav-item">
+        <button class="nav-link" data-action="messages">
+          <i class="fa-regular fa-envelope"></i>
+          <span>پیام‌های دریافتی</span>
+          <span class="nav-count">۳</span>
+        </button>
+      </li>
+
+      <li class="nav-item">
+        <button class="nav-link" data-action="settings">
+          <i class="fa-solid fa-sliders"></i>
+          <span>تنظیمات سایت</span>
+        </button>
+      </li>
+
+      <li class="nav-item">
+        <button class="nav-link" data-action="security">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>امنیت و دسترسی</span>
+        </button>
+      </li>
+
+    </ul>
+
+    <div class="sidebar-bottom">
+
+      <div class="admin-profile">
+        <div class="profile-avatar">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+
+        <div class="profile-info">
+          <strong>مدیر سامانه</strong>
+          <span>حساب مدیریتی</span>
+        </div>
+      </div>
+
+      <button class="logout-btn" id="logoutButton">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        خروج از پنل مدیریت
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="topbar-right">
+
+        <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="page-heading">
+          <h1>داشبورد مدیریت</h1>
+          <p>مرکز کنترل و مدیریت مدرسه هاجر</p>
+        </div>
+
+      </div>
+
+      <div class="topbar-left">
+
+        <div class="top-date" id="currentDate">در حال بارگذاری تاریخ...</div>
+
+        <button class="icon-button" id="notificationButton" aria-label="اعلان‌ها">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-dot"></span>
+        </button>
+
+        <a href="../index.html" class="view-site" target="_blank">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          مشاهده سایت
+        </a>
+
+      </div>
+
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- WELCOME -->
+      <section class="welcome-banner">
+
+        <div class="welcome-text">
+          <div class="small">
+            <i class="fa-solid fa-sparkles"></i>
+            HAJAR MANAGEMENT CENTER
+          </div>
+
+          <h2>به فضای مدیریت هاجر خوش آمدید</h2>
+
+          <p>
+            از اینجا می‌توانید محتوای دیجیتال، اخبار، رویدادها و
+            بخش‌های مختلف مدرسه را مدیریت کنید.
+          </p>
+        </div>
+
+        <div class="welcome-decoration">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+
+      </section>
+
+      <!-- STATS -->
+      <div class="section-heading">
+        <div>
+          <h2>نمای کلی سامانه</h2>
+          <p>خلاصه‌ای از اطلاعات داشبورد</p>
+        </div>
+
+        <span class="view-all">آمار نمایشی</span>
+      </div>
+
+      <section class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <i class="fa-regular fa-newspaper"></i>
+            </div>
+            <span class="stat-trend">نمونه</span>
+          </div>
+
+          <h3>۱۲۸</h3>
+          <p>مجموع اخبار و مقالات</p>
+          <div class="stat-footer">اطلاعات نمونه رابط کاربری</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <span class="stat-trend">نمونه</span>
+          </div>
+
+          <h3>۸,۴۲۰</h3>
+          <p>بازدیدهای ثبت‌شده</p>
+          <div class="stat-footer">نیازمند اتصال به آمار واقعی</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <span class="stat-trend">نمونه</span>
+          </div>
+
+          <h3>۲۴</h3>
+          <p>رویدادها و برنامه‌ها</p>
+          <div class="stat-footer">اطلاعات نمونه رابط کاربری</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <i class="fa-solid fa-images"></i>
+            </div>
+            <span class="stat-trend">نمونه</span>
+          </div>
+
+          <h3>۳۶۰</h3>
+          <p>تصاویر و فایل‌های رسانه‌ای</p>
+          <div class="stat-footer">نیازمند اتصال به فضای ذخیره‌سازی</div>
+        </article>
+
+      </section>
+
+      <!-- CHART + QUICK ACTIONS -->
+      <section class="dashboard-grid">
+
+        <div class="panel">
+
+          <div class="panel-header">
+            <div>
+              <h3>گزارش بازدید وب‌سایت</h3>
+              <p>نمودار نمونه برای نمایش عملکرد سامانه</p>
+            </div>
+
+            <select class="period-select" id="chartPeriod">
+              <option value="week">هفت روز اخیر</option>
+              <option value="month">ماه اخیر</option>
+              <option value="year">سال اخیر</option>
+            </select>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="visitsChart"></canvas>
+          </div>
+
+        </div>
+
+        <div class="panel">
+
+          <div class="panel-header">
+            <div>
+              <h3>دسترسی سریع</h3>
+              <p>میان‌برهای مدیریت محتوای سایت</p>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+
+            <button class="quick-action" data-action="new-news">
+              <i class="fa-solid fa-plus"></i>
+              <strong>افزودن خبر جدید</strong>
+              <span>ثبت خبر و مقاله</span>
+            </button>
+
+            <button class="quick-action" data-action="new-event">
+              <i class="fa-regular fa-calendar-plus"></i>
+              <strong>ثبت رویداد</strong>
+              <span>برنامه جدید مدرسه</span>
+            </button>
+
+            <button class="quick-action" data-action="new-gallery">
+              <i class="fa-regular fa-images"></i>
+              <strong>افزودن تصویر</strong>
+              <span>مدیریت گالری</span>
+            </button>
+
+            <button class="quick-action" data-action="new-achievement">
+              <i class="fa-solid fa-award"></i>
+              <strong>ثبت افتخار</strong>
+              <span>دستاوردهای دانش‌آموزان</span>
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- RECENT NEWS -->
+      <section class="panel table-panel">
+
+        <div class="panel-header">
+          <div>
+            <h3>آخرین محتواهای ثبت‌شده</h3>
+            <p>نمونه اطلاعات جهت نمایش ساختار جدول مدیریت</p>
+          </div>
+
+          <a href="../news.html" class="section-heading view-all">
+            مشاهده اخبار
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+
+            <thead>
+              <tr>
+                <th>عنوان محتوا</th>
+                <th>دسته‌بندی</th>
+                <th>تاریخ</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>
+                  <div class="article-cell">
+                    <div class="article-thumb">
+                      <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                      <strong>نمونه خبر آموزشی</strong>
+                      <span>شناسه نمایشی ۰۰۱</span>
+                    </div>
+                  </div>
+                </td>
+                <td>آموزشی</td>
+                <td>۱۴۰۵/۰۹/۱۴</td>
+                <td><span class="status published">منتشرشده</span></td>
+                <td><button class="icon-button" data-action="edit-sample" aria-label="ویرایش"><i class="fa-solid fa-pen"></i></button></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="article-cell">
+                    <div class="article-thumb">
+                      <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                      <strong>نمونه گزارش افتخار</strong>
+                      <span>شناسه نمایشی ۰۰۲</span>
+                    </div>
+                  </div>
+                </td>
+                <td>افتخارات</td>
+                <td>۱۴۰۵/۰۹/۱۲</td>
+                <td><span class="status draft">پیش‌نویس</span></td>
+                <td><button class="icon-button" data-action="edit-sample" aria-label="ویرایش"><i class="fa-solid fa-pen"></i></button></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="article-cell">
+                    <div class="article-thumb">
+                      <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <div>
+                      <strong>نمونه برنامه فرهنگی</strong>
+                      <span>شناسه نمایشی ۰۰۳</span>
+                    </div>
+                  </div>
+                </td>
+                <td>رویدادها</td>
+                <td>۱۴۰۵/۰۹/۱۰</td>
+                <td><span class="status pending">در انتظار بررسی</span></td>
+                <td><button class="icon-button" data-action="edit-sample" aria-label="ویرایش"><i class="fa-solid fa-pen"></i></button></td>
+              </tr>
+
+            </tbody>
+
+          </table>
+        </div>
+
+      </section>
+
+      <!-- BOTTOM -->
+      <section class="bottom-grid">
+
+        <div class="panel">
+
+          <div class="panel-header">
+            <div>
+              <h3>فعالیت‌های اخیر</h3>
+              <p>نمونه رویدادهای رابط کاربری</p>
+            </div>
+          </div>
+
+          <ul class="activity-list">
+
+            <li class="activity-item">
+              <div class="activity-icon">
+                <i class="fa-solid fa-plus"></i>
+              </div>
+              <div class="activity-info">
+                <strong>افزودن محتوای جدید به بخش اخبار</strong>
+                <span>فعالیت نمونه · تاریخ واقعی از سامانه دریافت نمی‌شود</span>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-icon">
+                <i class="fa-solid fa-image"></i>
+              </div>
+              <div class="activity-info">
+                <strong>به‌روزرسانی گالری تصاویر مدرسه</strong>
+                <span>فعالیت نمونه · تاریخ واقعی از سامانه دریافت نمی‌شود</span>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+              <div class="activity-info">
+                <strong>ثبت برنامه جدید در تقویم مدرسه</strong>
+                <span>فعالیت نمونه · تاریخ واقعی از سامانه دریافت نمی‌شود</span>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-icon">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div class="activity-info">
+                <strong>به‌روزرسانی بخش افتخارات</strong>
+                <span>فعالیت نمونه · تاریخ واقعی از سامانه دریافت نمی‌شود</span>
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <div class="panel">
+
+          <div class="panel-header">
+            <div>
+              <h3>وضعیت سامانه</h3>
+              <p>وضعیت واقعی سرویس‌ها هنوز بررسی نشده است</p>
+            </div>
+          </div>
+
+          <div class="system-item">
+            <span>رابط کاربری داشبورد</span>
+            <span class="system-value">
+              <i class="fa-solid fa-circle"></i>
+              فعال
+            </span>
+          </div>
+
+          <div class="system-item">
+            <span>اتصال پایگاه داده</span>
+            <span class="system-value demo">متصل نشده</span>
+          </div>
+
+          <div class="system-item">
+            <span>احراز هویت کاربران</span>
+            <span class="system-value demo">نیازمند راه‌اندازی</span>
+          </div>
+
+          <div class="system-item">
+            <span>فضای ذخیره‌سازی فایل‌ها</span>
+            <span class="system-value demo">نیازمند اتصال</span>
+          </div>
+
+          <div class="system-item">
+            <span>انتشار محتوا</span>
+            <span class="system-value demo">دموی رابط کاربری</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        طراحی و توسعه سامانه دیجیتال مدرسه
+        <strong>HAJAR DIGITAL SCHOOL</strong>
+        © 2026
+      </footer>
+
+    </div>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // تاریخ شمسی
+    const dateElement = document.getElementById("currentDate");
+
+    const today = new Date();
+
+    dateElement.textContent = new Intl.DateTimeFormat("fa-IR", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    }).format(today);
+
+    // منوی موبایل
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("mobileOverlay");
+    const menuToggle = document.getElementById("menuToggle");
+
+    function closeSidebar() {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+    }
+
+    menuToggle.addEventListener("click", function () {
+      sidebar.classList.toggle("open");
+      overlay.classList.toggle("show");
+    });
+
+    overlay.addEventListener("click", closeSidebar);
+
+    // پیام‌های نمایشی
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    // عملکرد دکمه‌ها
+    document.querySelectorAll("[data-action]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const action = button.dataset.action;
+
+        const messages = {
+          "users": "مدیریت کاربران پس از اتصال پایگاه داده فعال می‌شود.",
+          "messages": "بخش پیام‌های دریافتی هنوز به سامانه متصل نشده است.",
+          "settings": "تنظیمات سایت در نسخه بعدی توسعه داده می‌شود.",
+          "security": "برای مدیریت دسترسی‌ها باید احراز هویت راه‌اندازی شود.",
+          "new-news": "فرم ثبت خبر هنوز ساخته و به پایگاه داده متصل نشده است.",
+          "new-event": "فرم ثبت رویداد در مرحله توسعه قرار دارد.",
+          "new-gallery": "بارگذاری تصاویر نیازمند اتصال فضای ذخیره‌سازی است.",
+          "new-achievement": "فرم ثبت افتخار در مرحله توسعه قرار دارد.",
+          "edit-sample": "این ردیف نمونه است و هنوز محتوای واقعی برای ویرایش ندارد."
+        };
+
+        showToast(messages[action] || "این قابلیت هنوز راه‌اندازی نشده است.");
+      });
+    });
+
+    // اعلان‌ها
+    document.getElementById("notificationButton").addEventListener("click", function () {
+      showToast("در حال حاضر اعلان واقعی از سرور دریافت نمی‌شود.");
+    });
+
+    // خروج
+    document.getElementById("logoutButton").addEventListener("click", function () {
+      const confirmed = confirm("آیا می‌خواهید از پنل مدیریت خارج شوید؟");
+
+      if (confirmed) {
+        window.location.href = "login.html";
+      }
+    });
+
+    // نمودار نمونه
+    const chartCanvas = document.getElementById("visitsChart");
+
+    const chartData = {
+      week: {
+        labels: ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"],
+        data: [120, 190, 160, 250, 210, 310, 280]
+      },
+      month: {
+        labels: ["هفته اول", "هفته دوم", "هفته سوم", "هفته چهارم"],
+        data: [650, 920, 780, 1250]
+      },
+      year: {
+        labels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"],
+        data: [900, 1100, 980, 1450, 1200, 1700, 1550, 1900, 2100, 1850, 2300, 2500]
+      }
+    };
+
+    let visitsChart = null;
+
+    function createChart(period) {
+      const selected = chartData[period];
+
+      if (visitsChart) {
+        visitsChart.destroy();
+      }
+
+      visitsChart = new Chart(chartCanvas, {
+        type: "line",
+        data: {
+          labels: selected.labels,
+          datasets: [{
+            label: "بازدید نمونه",
+            data: selected.data,
+            borderColor: "#B18A45",
+            backgroundColor: "rgba(177,138,69,.12)",
+            borderWidth: 2.5,
+            fill: true,
+            tension: .4,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: "#64152F",
+            pointBorderColor: "#FFFFFF",
+            pointBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              rtl: true,
+              backgroundColor: "#240711",
+              titleFont: {
+                family: "Estedad"
+              },
+              bodyFont: {
+                family: "Estedad"
+              },
+              padding: 12,
+              displayColors: false
+            }
+          },
+          scales: {
+            x: {
+              grid: {
+                display: false
+              },
+              ticks: {
+                font: {
+                  family: "Estedad",
+                  size: 9
+                },
+                color: "#998C8D"
+              },
+              border: {
+                display: false
+              }
+            },
+            y: {
+              beginAtZero: true,
+              grid: {
+                color: "#F1ECE5"
+              },
+              ticks: {
+                font: {
+                  family: "Estedad",
+                  size: 9
+                },
+                color: "#998C8D"
+              },
+              border: {
+                display: false
+              }
+            }
+          }
+        }
+      });
+    }
+
+    createChart("week");
+
+    document.getElementById("chartPeriod").addEventListener("change", function () {
+      createChart(this.value);
+    });
+
+  </script>
+
+</body>
+</html>
