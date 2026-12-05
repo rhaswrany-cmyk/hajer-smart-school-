@@ -1,0 +1,1160 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#240711">
+  <meta name="description" content="تازه‌ترین اخبار، اطلاعیه‌ها و رویدادهای دبیرستان دخترانه هاجر">
+  <title>اخبار و اطلاعیه‌ها | دبیرستان هاجر</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    :root {
+      --wine: #240711;
+      --wine-2: #3B0B1D;
+      --wine-3: #64152F;
+      --gold: #B18A45;
+      --champagne: #D6B77A;
+      --ivory: #F1EBDD;
+      --paper: #F8F5EF;
+      --ink: #171313;
+      --muted: #8A7C78;
+      --line: rgba(177,138,69,.23);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Estedad', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .top-line {
+      height: 4px;
+      background: linear-gradient(90deg, var(--wine), var(--gold), var(--champagne), var(--wine));
+    }
+
+    .navbar {
+      height: 82px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(248,245,239,.96);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-symbol {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      transform: rotate(45deg);
+    }
+
+    .brand-symbol span {
+      transform: rotate(-45deg);
+    }
+
+    .brand-name strong {
+      display: block;
+      color: var(--wine);
+      font-size: 19px;
+      letter-spacing: 3px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .brand-name small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      font-size: 12px;
+      color: #51454A;
+    }
+
+    .nav-links a {
+      transition: .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--wine-3);
+    }
+
+    .nav-links a.active {
+      font-weight: 800;
+    }
+
+    .nav-cta {
+      background: var(--wine);
+      color: var(--champagne);
+      padding: 11px 22px;
+      font-size: 11px;
+      letter-spacing: .5px;
+      transition: .3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--wine-3);
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--wine);
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .news-hero {
+      background:
+        radial-gradient(circle at 15% 50%, rgba(177,138,69,.16), transparent 28%),
+        linear-gradient(125deg, #19040C, #3B0B1D 65%, #240711);
+      min-height: 360px;
+      padding: 75px 9%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      color: var(--ivory);
+    }
+
+    .news-hero::before {
+      content: "HAJER";
+      position: absolute;
+      left: -20px;
+      bottom: -95px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(150px, 26vw, 350px);
+      font-weight: 700;
+      color: rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--champagne);
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 35px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .news-hero h1 {
+      font-size: clamp(35px, 6vw, 68px);
+      line-height: 1.45;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .news-hero h1 span {
+      color: var(--champagne);
+    }
+
+    .news-hero p {
+      max-width: 500px;
+      color: #D7C8C5;
+      line-height: 2.2;
+      font-size: 13px;
+    }
+
+    .hero-meta {
+      margin-top: 27px;
+      display: flex;
+      gap: 22px;
+      color: var(--champagne);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .hero-decoration {
+      position: absolute;
+      left: 12%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(214,183,122,.24);
+      border-radius: 50%;
+    }
+
+    .hero-decoration::before,
+    .hero-decoration::after {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(214,183,122,.17);
+      border-radius: 50%;
+    }
+
+    .hero-decoration::after {
+      inset: 48px;
+      border-style: dashed;
+    }
+
+    .hero-decoration span {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--champagne);
+      border-radius: 50%;
+      top: 20px;
+      right: 50px;
+      box-shadow: 0 0 25px var(--gold);
+    }
+
+    /* PAGE LAYOUT */
+
+    .page-container {
+      max-width: 1250px;
+      margin: auto;
+      padding: 75px 7%;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .section-heading small {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      color: var(--wine);
+      font-size: 27px;
+      margin-top: 8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .gold-line {
+      width: 55px;
+      height: 2px;
+      background: var(--gold);
+      margin-top: 15px;
+    }
+
+    /* FEATURED NEWS */
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 25px;
+      margin-bottom: 75px;
+    }
+
+    .featured-card {
+      min-height: 390px;
+      position: relative;
+      overflow: hidden;
+      background: var(--wine);
+      color: white;
+      display: flex;
+      align-items: end;
+      isolation: isolate;
+    }
+
+    .featured-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      transition: transform .8s;
+    }
+
+    .featured-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .featured-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(20,3,10,.94), rgba(20,3,10,.05) 80%);
+      z-index: -1;
+    }
+
+    .featured-content {
+      padding: 32px;
+      width: 100%;
+    }
+
+    .category {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--wine);
+      padding: 6px 12px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .featured-content h3 {
+      font-size: 23px;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .featured-content p {
+      font-size: 11px;
+      color: #D9CDCD;
+      line-height: 2;
+      max-width: 500px;
+    }
+
+    .news-date {
+      display: block;
+      color: var(--champagne);
+      font-size: 10px;
+      margin-top: 18px;
+    }
+
+    .side-feature {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-card {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      min-height: 180px;
+      background: white;
+      border: 1px solid #EAE3D8;
+      overflow: hidden;
+      transition: .35s;
+    }
+
+    .side-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 15px 35px rgba(36,7,17,.07);
+    }
+
+    .side-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .side-card-content {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .side-card-content small {
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .side-card-content h3 {
+      font-size: 14px;
+      color: var(--wine);
+      line-height: 1.9;
+      margin: 9px 0;
+    }
+
+    .side-card-content span {
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    /* FILTERS */
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      border: 1px solid #E4D9CB;
+      background: transparent;
+      color: #65565A;
+      padding: 10px 19px;
+      cursor: pointer;
+      font-size: 11px;
+      transition: .3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--wine);
+      color: var(--champagne);
+      border-color: var(--wine);
+    }
+
+    .search-box {
+      margin-right: auto;
+      display: flex;
+      border: 1px solid #E4D9CB;
+      background: white;
+      min-width: 230px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 11px;
+      background: transparent;
+    }
+
+    .search-box button {
+      border: 0;
+      background: var(--wine);
+      color: var(--champagne);
+      padding: 0 15px;
+      cursor: pointer;
+    }
+
+    /* NEWS CARDS */
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .news-card {
+      background: white;
+      border: 1px solid #EAE3D8;
+      transition: .35s;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 45px rgba(36,7,17,.09);
+      border-color: var(--champagne);
+    }
+
+    .news-image {
+      height: 210px;
+      position: relative;
+      overflow: hidden;
+      background: #E8DFD4;
+    }
+
+    .news-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s;
+    }
+
+    .news-card:hover .news-image img {
+      transform: scale(1.07);
+    }
+
+    .news-image .category {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      margin: 0;
+    }
+
+    .news-card-body {
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .news-card-body .date {
+      color: var(--gold);
+      font-size: 10px;
+      margin-bottom: 11px;
+    }
+
+    .news-card-body h3 {
+      color: var(--wine);
+      font-size: 16px;
+      line-height: 1.9;
+      margin-bottom: 10px;
+    }
+
+    .news-card-body p {
+      color: #817579;
+      font-size: 11px;
+      line-height: 2.2;
+      margin-bottom: 20px;
+    }
+
+    .read-more {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--wine-3);
+      font-size: 11px;
+      font-weight: 800;
+      border-top: 1px solid #EEE7DD;
+      padding-top: 15px;
+      margin-top: auto;
+    }
+
+    .read-more span {
+      color: var(--gold);
+      font-size: 19px;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 55px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      grid-column: 1 / -1;
+    }
+
+    /* NOTICE */
+
+    .notice-panel {
+      margin-top: 80px;
+      background: var(--wine);
+      color: var(--ivory);
+      padding: 35px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .notice-panel::after {
+      content: "✦";
+      position: absolute;
+      left: 40px;
+      top: -50px;
+      font-size: 180px;
+      color: rgba(214,183,122,.08);
+    }
+
+    .notice-panel h3 {
+      color: var(--champagne);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .notice-panel p {
+      color: #D8C9C9;
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    .notice-panel a {
+      position: relative;
+      z-index: 1;
+      white-space: nowrap;
+      background: var(--gold);
+      color: var(--wine);
+      padding: 13px 22px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #16050B;
+      color: #E8DCCB;
+      padding: 55px 8% 25px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(214,183,122,.17);
+    }
+
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--champagne);
+      font-size: 25px;
+      letter-spacing: 3px;
+    }
+
+    .footer-brand p {
+      color: #B8A7A7;
+      font-size: 11px;
+      line-height: 2.2;
+      margin-top: 12px;
+      max-width: 300px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 45px;
+    }
+
+    .footer-links h4 {
+      color: var(--champagne);
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #B8A7A7;
+      font-size: 10px;
+      margin: 11px 0;
+      transition: .3s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding-top: 22px;
+      color: #9B8989;
+      font-size: 9px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 900px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-card {
+        min-height: 350px;
+      }
+
+      .side-feature {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-decoration {
+        left: -100px;
+        opacity: .5;
+      }
+    }
+
+    @media(max-width: 650px) {
+      .navbar {
+        height: 70px;
+        padding: 0 5%;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        left: 0;
+        background: var(--paper);
+        padding: 22px 7%;
+        flex-direction: column;
+        align-items: stretch;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .news-hero {
+        min-height: 330px;
+        padding: 60px 7%;
+      }
+
+      .hero-decoration {
+        left: -150px;
+      }
+
+      .page-container {
+        padding: 55px 6%;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .side-feature {
+        grid-template-columns: 1fr;
+      }
+
+      .side-card {
+        min-height: 140px;
+      }
+
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .news-image {
+        height: 230px;
+      }
+
+      .filter-bar {
+        gap: 8px;
+      }
+
+      .filter-btn {
+        padding: 8px 12px;
+        font-size: 10px;
+      }
+
+      .search-box {
+        margin-right: 0;
+        width: 100%;
+      }
+
+      .notice-panel {
+        flex-direction: column;
+        align-items: start;
+        padding: 28px;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-line"></div>
+
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <div class="brand-symbol"><span>H</span></div>
+      <div class="brand-name">
+        <strong>HAJER</strong>
+        <small>DIGITAL SCHOOL</small>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">خانه</a>
+      <a href="about.html">درباره هاجر</a>
+      <a href="news.html" class="active">اخبار و اطلاعیه‌ها</a>
+      <a href="timetable.html">برنامه کلاسی</a>
+      <a href="gallery.html">گالری</a>
+      <a href="contact.html">ارتباط با ما</a>
+    </nav>
+
+    <a href="index.html" class="nav-cta">بازگشت به خانه ↗</a>
+  </header>
+
+  <main>
+    <section class="news-hero">
+      <div class="hero-content">
+        <div class="eyebrow">HAJER JOURNAL · SCHOOL NEWS</div>
+        <h1>روایت امروز،<br><span>ساختن فردا.</span></h1>
+        <p>
+          تازه‌ترین اخبار، اطلاعیه‌ها، دستاوردها و رویدادهای دبیرستان دخترانه هاجر؛
+          پنجره‌ای به جریان پویای زندگی در مدرسه.
+        </p>
+        <div class="hero-meta">
+          <span>اخبار مدرسه</span>
+          <span>اطلاعیه‌های رسمی</span>
+          <span>رویدادها</span>
+        </div>
+      </div>
+      <div class="hero-decoration"><span></span></div>
+    </section>
+
+    <section class="page-container">
+
+      <div class="section-heading">
+        <div>
+          <small>EDITOR'S SELECTION</small>
+          <h2>رویدادهای برجسته</h2>
+          <div class="gold-line"></div>
+        </div>
+        <p>نگاهی به مهم‌ترین اتفاقات و خبرهای مدرسه</p>
+      </div>
+
+      <div class="featured-grid">
+        <article class="featured-card">
+          <img src="assets/images/news-featured.jpg"
+               alt="رویداد ویژه دبیرستان هاجر"
+               onerror="this.style.display='none'">
+          <div class="featured-content">
+            <span class="category">خبر ویژه</span>
+            <h3>درخشش استعدادهای دانش‌آموزان هاجر</h3>
+            <p>
+              این بخش برای معرفی رویدادها، موفقیت‌ها و خبرهای مهم مدرسه
+              در نظر گرفته شده است.
+            </p>
+            <span class="news-date">HAJER SCHOOL · خبر منتخب</span>
+          </div>
+        </article>
+
+        <div class="side-feature">
+          <article class="side-card">
+            <img src="assets/images/news-02.jpg" alt="فعالیت آموزشی"
+                 onerror="this.style.display='none'">
+            <div class="side-card-content">
+              <small>فعالیت آموزشی</small>
+              <h3>یادگیری فراتر از کلاس درس</h3>
+              <span>اخبار آموزشی هاجر</span>
+            </div>
+          </article>
+
+          <article class="side-card">
+            <img src="assets/images/news-03.jpg" alt="فعالیت فرهنگی"
+                 onerror="this.style.display='none'">
+            <div class="side-card-content">
+              <small>فرهنگی و هنری</small>
+              <h3>جشن خلاقیت و شکوفایی استعدادها</h3>
+              <span>اخبار فرهنگی هاجر</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <small>THE LATEST STORIES</small>
+          <h2>آخرین اخبار و اطلاعیه‌ها</h2>
+          <div class="gold-line"></div>
+        </div>
+        <p>خبرهای مدرسه را دنبال کنید</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">همه اخبار</button>
+        <button class="filter-btn" data-filter="education">آموزشی</button>
+        <button class="filter-btn" data-filter="culture">فرهنگی</button>
+        <button class="filter-btn" data-filter="notice">اطلاعیه‌ها</button>
+        <button class="filter-btn" data-filter="achievement">افتخارات</button>
+
+        <div class="search-box">
+          <input type="search" id="newsSearch" placeholder="جستجو در اخبار...">
+          <button type="button" aria-label="جستجو">⌕</button>
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+
+        <article class="news-card" data-category="education">
+          <div class="news-image">
+            <img src="assets/images/news-04.jpg" alt="برنامه آموزشی"
+                 onerror="this.style.display='none'">
+            <span class="category">آموزشی</span>
+          </div>
+          <div class="news-card-body">
+            <span class="date">اخبار آموزشی</span>
+            <h3>برنامه‌های آموزشی و فعالیت‌های علمی</h3>
+            <p>
+              معرفی برنامه‌ها و فعالیت‌های علمی دانش‌آموزان در محیط آموزشی هاجر.
+            </p>
+            <a href="#" class="read-more">ادامه مطلب <span>←</span></a>
+          </div>
+        </article>
+
+        <article class="news-card" data-category="culture">
+          <div class="news-image">
+            <img src="assets/images/news-05.jpg" alt="برنامه فرهنگی"
+                 onerror="this.style.display='none'">
+            <span class="category">فرهنگی</span>
+          </div>
+          <div class="news-card-body">
+            <span class="date">اخبار فرهنگی</span>
+            <h3>رویدادهای فرهنگی و هنری مدرسه</h3>
+            <p>
+              گزارش برنامه‌های فرهنگی، هنری و فعالیت‌های گروهی دانش‌آموزان.
+            </p>
+            <a href="#" class="read-more">ادامه مطلب <span>←</span></a>
+          </div>
+        </article>
+
+        <article class="news-card" data-category="notice">
+          <div class="news-image">
+            <img src="assets/images/news-06.jpg" alt="اطلاعیه مدرسه"
+                 onerror="this.style.display='none'">
+            <span class="category">اطلاعیه</span>
+          </div>
+          <div class="news-card-body">
+            <span class="date">اطلاعیه‌های رسمی</span>
+            <h3>اطلاع‌رسانی برنامه‌ها و زمان‌بندی مدرسه</h3>
+            <p>
+              اطلاعیه‌های مهم مدرسه از طریق این بخش در دسترس خانواده‌ها قرار می‌گیرد.
+            </p>
+            <a href="#" class="read-more">ادامه مطلب <span>←</span></a>
+          </div>
+        </article>
+
+        <article class="news-card" data-category="achievement">
+          <div class="news-image">
+            <img src="assets/images/news-07.jpg" alt="افتخارات دانش‌آموزان"
+                 onerror="this.style.display='none'">
+            <span class="category">افتخارات</span>
+          </div>
+          <div class="news-card-body">
+            <span class="date">دستاوردهای دانش‌آموزان</span>
+            <h3>افتخارآفرینی و موفقیت‌های دانش‌آموزی</h3>
+            <p>
+              معرفی دستاوردها، رتبه‌ها و موفقیت‌های علمی و فرهنگی دانش‌آموزان.
+            </p>
+            <a href="#" class="read-more">ادامه مطلب <span>←</span></a>
+          </div>
+        </article>
+
+        <article class="news-card" data-category="education">
+          <div class="news-image">
+            <img src="assets/images/news-08.jpg" alt="کارگاه آموزشی"
+                 onerror="this.style.display='none'">
+            <span class="category">آموزشی</span>
+          </div>
+          <div class="news-card-body">
+            <span class="date">فعالیت‌های علمی</span>
+            <h3>کارگاه‌ها و تجربه‌های نوین یادگیری</h3>
+            <p>
+              آشنایی با برنامه‌های آموزشی، پژوهشی و تجربه‌های تازه یادگیری.
+            </p>
+            <a href="#" class="read-more">ادامه مطلب <span>←</span></a>
+          </div>
+        </article>
+
+        <article class="news-card" data-category="culture">
+          <div class="news-image">
+            <img src="assets/images/news-09.jpg" alt="فعالیت گروهی"
+                 onerror="this.style.display='none'">
+            <span class="category">فرهنگی</span>
+          </div>
+          <div class="news-card-body">
+            <span class="date">زندگی دانش‌آموزی</span>
+            <h3>لحظه‌هایی از زندگی در دبیرستان هاجر</h3>
+            <p>
+              روایت فعالیت‌ها و لحظه‌های به‌یادماندنی جامعه دانش‌آموزی هاجر.
+            </p>
+            <a href="#" class="read-more">ادامه مطلب <span>←</span></a>
+          </div>
+        </article>
+
+        <div class="empty-state" id="emptyState">
+          خبری با این عنوان یا دسته‌بندی پیدا نشد.
+        </div>
+
+      </div>
+
+      <div class="notice-panel">
+        <div>
+          <h3>اطلاعیه‌های مهم مدرسه</h3>
+          <p>
+            اخبار رسمی، زمان‌بندی برنامه‌ها و اطلاعیه‌های دبیرستان هاجر را
+            از طریق این وب‌سایت دنبال کنید.
+          </p>
+        </div>
+        <a href="contact.html">ارتباط با مدرسه ↗</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>HAJER</h3>
+        <p>
+          دبیرستان دخترانه هاجر؛ فضایی برای یادگیری، رشد، خلاقیت
+          و ساختن آینده‌ای روشن.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>دسترسی سریع</h4>
+          <a href="index.html">صفحه اصلی</a>
+          <a href="about.html">درباره مدرسه</a>
+          <a href="news.html">اخبار و اطلاعیه‌ها</a>
+        </div>
+        <div>
+          <h4>بخش‌های مدرسه</h4>
+          <a href="timetable.html">برنامه کلاسی</a>
+          <a href="gallery.html">گالری تصاویر</a>
+          <a href="contact.html">ارتباط با ما</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© HAJER DIGITAL SCHOOL</span>
+      <span>طراحی و توسعه با هدف ارتقای تجربه دیجیتال مدرسه</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      menuToggle.textContent =
+        navLinks.classList.contains('open') ? '×' : '☰';
+    });
+
+    // News filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const newsCards = document.querySelectorAll('.news-card');
+    const searchInput = document.getElementById('newsSearch');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeFilter = 'all';
+
+    function filterNews() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      newsCards.forEach(card => {
+        const category = card.dataset.category;
+        const text = card.innerText.toLowerCase();
+
+        const matchesCategory =
+          activeFilter === 'all' || category === activeFilter;
+
+        const matchesSearch = text.includes(searchTerm);
+
+        const visible = matchesCategory && matchesSearch;
+
+        card.style.display = visible ? 'flex' : 'none';
+
+        if (visible) visibleCount++;
+      });
+
+      emptyState.style.display =
+        visibleCount === 0 ? 'block' : 'none';
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+
+        activeFilter = button.dataset.filter;
+        filterNews();
+      });
+    });
+
+    searchInput.addEventListener('input', filterNews);
+  </script>
+</body>
+</html>
