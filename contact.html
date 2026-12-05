@@ -1,0 +1,1152 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#240711">
+  <meta name="description" content="راه‌های ارتباط با دبیرستان دخترانه هاجر">
+  <title>ارتباط با ما | دبیرستان دخترانه هاجر</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --wine: #240711;
+      --wine2: #3b0b1d;
+      --burgundy: #64152f;
+      --gold: #b18a45;
+      --champagne: #d6b77a;
+      --ivory: #f1ebdd;
+      --paper: #faf7f0;
+      --white: #fffdf9;
+      --ink: #21191b;
+      --muted: #887e7d;
+      --line: rgba(59,11,29,.12);
+      --shadow: 0 22px 65px rgba(36,7,17,.09);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family:'Estedad',sans-serif;
+      background:var(--paper);
+      color:var(--ink);
+      overflow-x:hidden;
+    }
+
+    a { color:inherit; text-decoration:none; }
+    button,input,textarea { font:inherit; }
+    button { cursor:pointer; }
+
+    .container {
+      width:min(1160px,91%);
+      margin:auto;
+    }
+
+    .top-line {
+      height:4px;
+      background:linear-gradient(90deg,var(--wine),var(--gold),var(--champagne),var(--wine));
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      height:86px;
+      background:rgba(250,247,240,.94);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .nav-inner {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      width:100%;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .brand-mark {
+      width:47px;
+      height:47px;
+      border-radius:14px;
+      background:var(--wine);
+      color:var(--champagne);
+      display:grid;
+      place-items:center;
+      font-family:Georgia,serif;
+      font-size:25px;
+      border:1px solid var(--gold);
+      box-shadow:0 6px 20px #24071125;
+    }
+
+    .brand-name {
+      font-weight:900;
+      color:var(--wine);
+      font-size:19px;
+      letter-spacing:1px;
+    }
+
+    .brand-sub {
+      display:block;
+      font-size:9px;
+      color:var(--gold);
+      letter-spacing:2px;
+      font-family:Arial,sans-serif;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:25px;
+      font-size:12px;
+      font-weight:600;
+      color:#594b4c;
+    }
+
+    .nav-links a {
+      transition:.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color:var(--burgundy);
+    }
+
+    .nav-cta {
+      padding:12px 21px;
+      background:var(--wine);
+      color:var(--champagne);
+      border-radius:4px;
+      font-size:12px;
+      transition:.3s;
+    }
+
+    .nav-cta:hover {
+      background:var(--burgundy);
+      transform:translateY(-2px);
+    }
+
+    .menu-btn {
+      display:none;
+      background:none;
+      border:0;
+      color:var(--wine);
+      font-size:23px;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 15% 30%,#7d304333,transparent 35%),
+        linear-gradient(115deg,#240711,#3b0b1d 60%,#50142a);
+      color:white;
+      min-height:390px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    .hero::before {
+      content:"";
+      position:absolute;
+      width:440px;
+      height:440px;
+      border:1px solid #d6b77a38;
+      border-radius:50%;
+      left:-130px;
+      top:-170px;
+    }
+
+    .hero::after {
+      content:"";
+      position:absolute;
+      width:310px;
+      height:310px;
+      border:1px solid #d6b77a35;
+      border-radius:50%;
+      left:-65px;
+      top:-105px;
+    }
+
+    .hero-content {
+      position:relative;
+      z-index:2;
+      padding:75px 0;
+      max-width:750px;
+    }
+
+    .eyebrow {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:var(--champagne);
+      font-size:11px;
+      letter-spacing:2px;
+      margin-bottom:22px;
+    }
+
+    .eyebrow::before {
+      content:"";
+      width:34px;
+      height:1px;
+      background:var(--gold);
+    }
+
+    .hero h1 {
+      font-size:clamp(38px,6vw,67px);
+      line-height:1.55;
+      font-weight:900;
+      margin-bottom:12px;
+    }
+
+    .hero h1 span { color:var(--champagne); }
+
+    .hero p {
+      max-width:570px;
+      color:#e7d9d8;
+      line-height:2.4;
+      font-size:14px;
+    }
+
+    .hero-bottom {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:32px;
+      font-size:11px;
+      color:#d9c9c4;
+    }
+
+    .hero-bottom i { color:var(--champagne); }
+
+    /* SECTION TITLES */
+
+    .section-heading {
+      margin-bottom:35px;
+    }
+
+    .section-heading .small {
+      color:var(--gold);
+      font-size:11px;
+      letter-spacing:2px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .section-heading h2 {
+      color:var(--wine);
+      font-size:clamp(25px,3vw,36px);
+      font-weight:900;
+    }
+
+    .section-heading p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:2.2;
+      margin-top:12px;
+      max-width:650px;
+    }
+
+    /* CONTACT CARDS */
+
+    .contact-overview {
+      padding:85px 0 55px;
+    }
+
+    .contact-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .contact-card {
+      background:var(--white);
+      padding:30px 25px;
+      border:1px solid var(--line);
+      border-radius:7px;
+      transition:.35s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .contact-card::after {
+      content:"";
+      position:absolute;
+      height:3px;
+      background:linear-gradient(90deg,var(--gold),var(--champagne));
+      bottom:0;
+      right:0;
+      width:0;
+      transition:.4s;
+    }
+
+    .contact-card:hover {
+      transform:translateY(-7px);
+      box-shadow:var(--shadow);
+    }
+
+    .contact-card:hover::after { width:100%; }
+
+    .contact-icon {
+      width:52px;
+      height:52px;
+      background:var(--ivory);
+      color:var(--burgundy);
+      display:grid;
+      place-items:center;
+      border-radius:15px;
+      font-size:19px;
+      margin-bottom:22px;
+    }
+
+    .contact-card h3 {
+      font-size:16px;
+      color:var(--wine);
+      margin-bottom:9px;
+    }
+
+    .contact-card p {
+      font-size:12px;
+      color:var(--muted);
+      line-height:2.1;
+    }
+
+    .contact-card a {
+      color:var(--burgundy);
+      font-weight:700;
+      font-size:12px;
+      display:inline-block;
+      margin-top:12px;
+    }
+
+    /* FORM SECTION */
+
+    .contact-main {
+      padding:65px 0 95px;
+      background:var(--ivory);
+    }
+
+    .main-grid {
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:35px;
+      align-items:start;
+    }
+
+    .form-panel {
+      background:var(--white);
+      padding:38px;
+      border-radius:8px;
+      box-shadow:var(--shadow);
+      border:1px solid #ffffff;
+    }
+
+    .form-title {
+      color:var(--wine);
+      font-size:23px;
+      font-weight:900;
+      margin-bottom:8px;
+    }
+
+    .form-subtitle {
+      color:var(--muted);
+      font-size:12px;
+      line-height:2;
+      margin-bottom:28px;
+    }
+
+    .form-row {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .field { margin-bottom:18px; }
+
+    .field label {
+      display:block;
+      color:#514044;
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:9px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width:100%;
+      background:#fbf9f4;
+      border:1px solid #e8dfd3;
+      border-radius:4px;
+      padding:14px 15px;
+      outline:none;
+      color:var(--ink);
+      font-size:12px;
+      transition:.25s;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color:var(--gold);
+      box-shadow:0 0 0 3px #b18a451c;
+    }
+
+    .field textarea {
+      min-height:145px;
+      resize:vertical;
+      line-height:2;
+    }
+
+    .submit-btn {
+      width:100%;
+      padding:15px;
+      border:0;
+      border-radius:4px;
+      color:var(--champagne);
+      background:var(--wine);
+      font-weight:700;
+      font-size:13px;
+      transition:.3s;
+    }
+
+    .submit-btn:hover {
+      background:var(--burgundy);
+      transform:translateY(-2px);
+    }
+
+    .submit-btn i {
+      margin-left:8px;
+    }
+
+    .form-notice {
+      margin-top:15px;
+      padding:12px;
+      border-radius:4px;
+      background:#f7f0df;
+      color:#79633d;
+      font-size:11px;
+      line-height:2;
+    }
+
+    .form-result {
+      display:none;
+      padding:15px;
+      margin-top:17px;
+      background:#edf5eb;
+      color:#315d39;
+      border-radius:4px;
+      font-size:12px;
+      line-height:2;
+    }
+
+    .form-result.show { display:block; }
+
+    /* SIDE PANEL */
+
+    .side-panel {
+      padding:12px 0;
+    }
+
+    .side-panel h2 {
+      font-size:28px;
+      color:var(--wine);
+      line-height:1.8;
+      margin-bottom:15px;
+    }
+
+    .side-panel > p {
+      font-size:13px;
+      line-height:2.5;
+      color:#756a68;
+      margin-bottom:28px;
+    }
+
+    .side-detail {
+      display:flex;
+      gap:15px;
+      align-items:flex-start;
+      padding:17px 0;
+      border-bottom:1px solid #d8cbb8;
+    }
+
+    .side-detail i {
+      color:var(--gold);
+      font-size:18px;
+      margin-top:5px;
+      width:23px;
+    }
+
+    .side-detail strong {
+      display:block;
+      color:var(--wine);
+      font-size:13px;
+      margin-bottom:5px;
+    }
+
+    .side-detail span {
+      font-size:12px;
+      color:#776d69;
+      line-height:2;
+    }
+
+    .social-links {
+      display:flex;
+      gap:10px;
+      margin-top:25px;
+    }
+
+    .social-links a {
+      width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      border:1px solid #c8b58e;
+      color:var(--burgundy);
+      border-radius:50%;
+      transition:.3s;
+    }
+
+    .social-links a:hover {
+      background:var(--wine);
+      color:var(--champagne);
+      transform:translateY(-4px);
+    }
+
+    /* MAP */
+
+    .location-section {
+      padding:85px 0;
+    }
+
+    .map-placeholder {
+      min-height:310px;
+      background:
+        linear-gradient(135deg,#e9e0d1,#f8f3e9);
+      border:1px solid #e2d5c2;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:35px;
+      border-radius:7px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .map-placeholder::before,
+    .map-placeholder::after {
+      content:"";
+      position:absolute;
+      width:250px;
+      height:250px;
+      border:1px solid #b18a452c;
+      border-radius:50%;
+    }
+
+    .map-placeholder::after { width:180px; height:180px; }
+
+    .map-content {
+      position:relative;
+      z-index:1;
+      max-width:480px;
+    }
+
+    .map-content i {
+      color:var(--burgundy);
+      font-size:38px;
+      margin-bottom:17px;
+    }
+
+    .map-content h3 {
+      color:var(--wine);
+      font-size:20px;
+      margin-bottom:10px;
+    }
+
+    .map-content p {
+      color:var(--muted);
+      font-size:12px;
+      line-height:2.2;
+    }
+
+    .map-content a {
+      display:inline-block;
+      margin-top:18px;
+      padding:12px 22px;
+      background:var(--wine);
+      color:var(--champagne);
+      border-radius:4px;
+      font-size:12px;
+    }
+
+    /* FAQ */
+
+    .faq-section {
+      padding:65px 0 90px;
+      background:#fffdf9;
+    }
+
+    .faq-list {
+      max-width:850px;
+      display:grid;
+      gap:12px;
+    }
+
+    .faq-item {
+      border:1px solid var(--line);
+      background:var(--paper);
+      border-radius:5px;
+      overflow:hidden;
+    }
+
+    .faq-question {
+      width:100%;
+      border:0;
+      background:transparent;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      text-align:right;
+      padding:20px;
+      color:var(--wine);
+      font-weight:700;
+      font-size:13px;
+    }
+
+    .faq-question i {
+      color:var(--gold);
+      transition:.3s;
+    }
+
+    .faq-answer {
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .35s ease;
+      color:#776d69;
+      font-size:12px;
+      line-height:2.4;
+    }
+
+    .faq-answer p { padding:0 20px 20px; }
+
+    .faq-item.open .faq-answer { max-height:180px; }
+    .faq-item.open .faq-question i { transform:rotate(180deg); }
+
+    /* FOOTER */
+
+    footer {
+      background:var(--wine);
+      color:#e9dfd6;
+      padding:65px 0 25px;
+    }
+
+    .footer-grid {
+      display:grid;
+      grid-template-columns:1.3fr 1fr 1fr;
+      gap:45px;
+      padding-bottom:40px;
+    }
+
+    .footer-brand {
+      color:var(--champagne);
+      font-size:23px;
+      font-weight:900;
+      margin-bottom:15px;
+    }
+
+    .footer-about {
+      color:#c8b8b6;
+      font-size:12px;
+      line-height:2.5;
+      max-width:330px;
+    }
+
+    .footer-title {
+      color:var(--champagne);
+      font-size:14px;
+      margin-bottom:20px;
+    }
+
+    .footer-links {
+      display:grid;
+      gap:13px;
+      color:#d1c2bd;
+      font-size:12px;
+    }
+
+    .footer-links a:hover { color:var(--champagne); }
+
+    .footer-bottom {
+      border-top:1px solid #ffffff20;
+      padding-top:22px;
+      text-align:center;
+      color:#bba9a6;
+      font-size:10px;
+      line-height:2;
+    }
+
+    /* ANIMATION */
+
+    .reveal {
+      opacity:0;
+      transform:translateY(25px);
+      transition:opacity .7s ease,transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px) {
+      .nav-links {
+        position:absolute;
+        top:86px;
+        right:0;
+        left:0;
+        background:var(--paper);
+        padding:25px;
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        border-bottom:1px solid var(--line);
+        box-shadow:var(--shadow);
+      }
+
+      .nav-links.show { display:flex; }
+      .menu-btn { display:block; }
+      .nav-cta { display:none; }
+      .main-grid { grid-template-columns:1fr; }
+      .side-panel { order:-1; }
+    }
+
+    @media(max-width:650px) {
+      .contact-grid { grid-template-columns:1fr; }
+      .form-row { grid-template-columns:1fr; gap:0; }
+      .form-panel { padding:25px 19px; }
+      .footer-grid { grid-template-columns:1fr; gap:30px; }
+      .hero { min-height:350px; }
+      .hero-content { padding:60px 0; }
+      .contact-overview,.location-section { padding:60px 0; }
+      .contact-main { padding:55px 0; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior:auto !important;
+        transition:none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-line"></div>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">H</div>
+        <div>
+          <div class="brand-name">HAJER</div>
+          <span class="brand-sub">DIGITAL SCHOOL</span>
+        </div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">خانه</a>
+        <a href="news.html">اخبار</a>
+        <a href="about.html">درباره هاجر</a>
+        <a href="timetable.html">برنامه درسی</a>
+        <a href="events.html">رویدادها</a>
+        <a href="achievements.html">افتخارات</a>
+        <a href="gallery.html">گالری</a>
+        <a href="library.html">کتابخانه</a>
+        <a href="contact.html" class="active">ارتباط با ما</a>
+      </div>
+
+      <a href="#contactForm" class="nav-cta">ارسال پیام <i class="fa-solid fa-arrow-left"></i></a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">HAJER • CONTACT CENTER</div>
+        <h1>ارتباطی برای<br><span>ساختن آینده</span></h1>
+        <p>
+          ما در دبیرستان دخترانه هاجر، برای شنیدن دیدگاه‌ها،
+          پیشنهادها و پرسش‌های شما ارزش قائلیم.
+          از اینجا می‌توانید با مجموعه آموزشی هاجر در ارتباط باشید.
+        </p>
+        <div class="hero-bottom">
+          <i class="fa-solid fa-house"></i>
+          <span>خانه</span>
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>ارتباط با ما</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CONTACT INFORMATION -->
+    <section class="contact-overview">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="small">WE ARE HERE FOR YOU</div>
+          <h2>راه‌های ارتباط با هاجر</h2>
+          <p>برای ارتباط با مدرسه، می‌توانید از راه‌های زیر استفاده کنید. اطلاعات واقعی مدرسه را جایگزین موارد نمونه کنید.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card reveal">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <h3>تماس تلفنی</h3>
+            <p>برای پرسش‌های ضروری و دریافت راهنمایی با دفتر مدرسه تماس بگیرید.</p>
+            <a href="tel:00000000000">شماره تماس مدرسه را وارد کنید</a>
+          </article>
+
+          <article class="contact-card reveal">
+            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+            <h3>پست الکترونیکی</h3>
+            <p>برای ارسال درخواست‌ها و مکاتبات رسمی می‌توانید از ایمیل استفاده کنید.</p>
+            <a href="mailto:school@example.com">ایمیل رسمی مدرسه را وارد کنید</a>
+          </article>
+
+          <article class="contact-card reveal">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h3>نشانی مدرسه</h3>
+            <p>نشانی دقیق دبیرستان دخترانه هاجر را در این بخش قرار دهید.</p>
+            <a href="#location">مشاهده موقعیت مدرسه</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="contact-main" id="contactForm">
+      <div class="container main-grid">
+
+        <div class="form-panel reveal">
+          <h2 class="form-title">پیام خود را برای ما بنویسید</h2>
+          <p class="form-subtitle">
+            فرم زیر را تکمیل کنید تا درخواست شما برای پیگیری آماده شود.
+          </p>
+
+          <form id="messageForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="fullName">نام و نام خانوادگی *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="نام کامل شما" required maxlength="80">
+              </div>
+
+              <div class="field">
+                <label for="phone">شماره تماس *</label>
+                <input type="tel" id="phone" name="phone" placeholder="شماره تماس" required maxlength="20">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">آدرس ایمیل</label>
+              <input type="email" id="email" name="email" placeholder="example@email.com" maxlength="120">
+            </div>
+
+            <div class="field">
+              <label for="subject">موضوع پیام *</label>
+              <select id="subject" name="subject" required>
+                <option value="">موضوع پیام را انتخاب کنید</option>
+                <option value="آموزشی">امور آموزشی</option>
+                <option value="ثبت نام">پرسش درباره ثبت‌نام</option>
+                <option value="پیشنهاد">پیشنهاد و انتقاد</option>
+                <option value="همکاری">درخواست همکاری</option>
+                <option value="فنی">مشکل سایت</option>
+                <option value="سایر">سایر موارد</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">متن پیام *</label>
+              <textarea id="message" name="message" placeholder="پیام خود را اینجا بنویسید..." required minlength="5" maxlength="2000"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <i class="fa-solid fa-paper-plane"></i>
+              ثبت و آماده‌سازی پیام
+            </button>
+
+            <div class="form-result" id="formResult" role="status" aria-live="polite">
+              پیام شما در این نسخه نمایشی آماده شد؛ اما هنوز به سرور مدرسه ارسال نشده است.
+            </div>
+
+            <div class="form-notice">
+              <i class="fa-solid fa-circle-info"></i>
+              در نسخه فعلی، فرم فقط در مرورگر اعتبارسنجی می‌شود. برای ارسال واقعی پیام‌ها باید آن را به پایگاه داده و سامانه مدیریت سایت متصل کنیم.
+            </div>
+          </form>
+        </div>
+
+        <aside class="side-panel reveal">
+          <div class="eyebrow" style="color:var(--gold)">LET'S CONNECT</div>
+          <h2>صدای شما،<br>برای ما ارزشمند است.</h2>
+          <p>
+            ارتباط مؤثر میان مدرسه، دانش‌آموزان و خانواده‌ها
+            بخش مهمی از مسیر رشد و پیشرفت آموزشی است.
+            ما از پیشنهادها و دیدگاه‌های سازنده استقبال می‌کنیم.
+          </p>
+
+          <div class="side-detail">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <strong>ساعات پاسخ‌گویی</strong>
+              <span>روزها و ساعات رسمی پاسخ‌گویی مدرسه را اینجا وارد کنید.</span>
+            </div>
+          </div>
+
+          <div class="side-detail">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong>نشانی</strong>
+              <span>نشانی رسمی دبیرستان دخترانه هاجر</span>
+            </div>
+          </div>
+
+          <div class="side-detail">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <strong>ایمیل</strong>
+              <span>ایمیل رسمی مدرسه را اینجا وارد کنید.</span>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="#" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#" aria-label="پیام‌رسان"><i class="fa-solid fa-comment-dots"></i></a>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="location-section" id="location">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="small">FIND HAJER</div>
+          <h2>موقعیت مکانی مدرسه</h2>
+          <p>برای نمایش نقشه دقیق، نشانی یا مختصات رسمی مدرسه باید در تنظیمات این بخش ثبت شود.</p>
+        </div>
+
+        <div class="map-placeholder reveal">
+          <div class="map-content">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h3>موقعیت دبیرستان دخترانه هاجر</h3>
+            <p>
+              نقشه پس از ثبت نشانی دقیق مدرسه در این قسمت نمایش داده خواهد شد.
+              فعلاً از نمایش موقعیت حدسی خودداری شده است.
+            </p>
+            <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">
+              مشاهده نقشه
+              <i class="fa-solid fa-arrow-left"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="small">HELP CENTER</div>
+          <h2>پرسش‌های متداول</h2>
+          <p>پاسخ برخی از پرسش‌های رایج درباره ارتباط با مدرسه.</p>
+        </div>
+
+        <div class="faq-list reveal">
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              چگونه می‌توانم با دفتر مدرسه تماس بگیرم؟
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>شماره تماس رسمی مدرسه باید در بخش راه‌های ارتباطی ثبت شود. پس از ثبت، می‌توانید از همان بخش با مدرسه تماس بگیرید.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              چگونه پیشنهاد یا انتقاد خود را ارسال کنم؟
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>می‌توانید موضوع «پیشنهاد و انتقاد» را در فرم تماس انتخاب کرده و متن خود را بنویسید. ارسال واقعی پس از اتصال فرم به سامانه مدرسه فعال خواهد شد.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              آیا می‌توانم درباره ثبت‌نام سؤال بپرسم؟
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>بله. موضوع «پرسش درباره ثبت‌نام» را انتخاب کنید و سؤال خود را در فرم بنویسید.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              آیا فرم تماس در حال حاضر پیام را ارسال می‌کند؟
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>خیر. در نسخه فعلی، فرم فقط اطلاعات را بررسی می‌کند و پیام نمایشی نشان می‌دهد. برای دریافت واقعی پیام‌ها باید به سرویس سمت سرور متصل شود.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div>
+          <div class="footer-brand">HAJER</div>
+          <p class="footer-about">
+            دبیرستان دخترانه هاجر؛ فضایی برای یادگیری،
+            خلاقیت، رشد و ساختن آینده‌ای روشن‌تر.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">دسترسی سریع</h3>
+          <div class="footer-links">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="news.html">اخبار مدرسه</a>
+            <a href="about.html">درباره ما</a>
+            <a href="achievements.html">افتخارات</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-title">بخش‌های سایت</h3>
+          <div class="footer-links">
+            <a href="gallery.html">گالری تصاویر</a>
+            <a href="library.html">کتابخانه دیجیتال</a>
+            <a href="events.html">رویدادها</a>
+            <a href="contact.html">ارتباط با ما</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        © تمامی حقوق این وب‌سایت متعلق به دبیرستان دخترانه هاجر است.
+        <br>
+        طراحی و توسعه سامانه دیجیتال هاجر
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // MOBILE MENU
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    // FAQ ACCORDION
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    // CONTACT FORM DEMO VALIDATION
+    const messageForm = document.getElementById('messageForm');
+    const formResult = document.getElementById('formResult');
+
+    messageForm.addEventListener('submit', event => {
+      event.preventDefault();
+
+      if (!messageForm.reportValidity()) return;
+
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !phone || message.length < 5) {
+        formResult.textContent = 'لطفاً اطلاعات خواسته‌شده را به‌درستی تکمیل کنید.';
+        formResult.classList.add('show');
+        return;
+      }
+
+      formResult.textContent =
+        'اطلاعات فرم با موفقیت بررسی شد. این نسخه هنوز به سامانه دریافت پیام مدرسه متصل نیست؛ بنابراین پیام ارسال نشده است.';
+
+      formResult.classList.add('show');
+    });
+
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+</body>
+</html>
