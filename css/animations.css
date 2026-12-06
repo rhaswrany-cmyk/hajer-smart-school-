@@ -1,0 +1,658 @@
+
+/* =========================================================
+   HAJAR DIGITAL SCHOOL
+   ANIMATIONS CSS
+   Elegant Motion & Premium Interactions
+   ========================================================= */
+
+/* ---------- 1. GLOBAL MOTION SETTINGS ---------- */
+
+:root {
+    --motion-fast: 180ms;
+    --motion-normal: 350ms;
+    --motion-slow: 650ms;
+    --motion-ease: cubic-bezier(.22, 1, .36, 1);
+    --motion-smooth: cubic-bezier(.4, 0, .2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------- 2. PAGE ENTRANCE ---------- */
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-enter {
+    animation: pageEnter .75s var(--motion-ease) both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.animate-fade {
+    animation: fadeIn .7s ease both;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ---------- 3. REVEAL ON SCROLL ---------- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity .8s var(--motion-ease),
+        transform .8s var(--motion-ease);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-35px);
+    transition:
+        opacity .8s var(--motion-ease),
+        transform .8s var(--motion-ease);
+}
+
+.reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(35px);
+    transition:
+        opacity .8s var(--motion-ease),
+        transform .8s var(--motion-ease);
+}
+
+.reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(.94);
+    transition:
+        opacity .8s var(--motion-ease),
+        transform .8s var(--motion-ease);
+}
+
+.reveal-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.reveal-blur {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(20px);
+    transition:
+        opacity .8s ease,
+        filter .8s ease,
+        transform .8s ease;
+}
+
+.reveal-blur.visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* ---------- 4. STAGGERED ANIMATIONS ---------- */
+
+.stagger > * {
+    opacity: 0;
+    transform: translateY(22px);
+    animation: staggerItem .65s var(--motion-ease) forwards;
+}
+
+.stagger > *:nth-child(1) { animation-delay: .08s; }
+.stagger > *:nth-child(2) { animation-delay: .16s; }
+.stagger > *:nth-child(3) { animation-delay: .24s; }
+.stagger > *:nth-child(4) { animation-delay: .32s; }
+.stagger > *:nth-child(5) { animation-delay: .40s; }
+.stagger > *:nth-child(6) { animation-delay: .48s; }
+.stagger > *:nth-child(7) { animation-delay: .56s; }
+.stagger > *:nth-child(8) { animation-delay: .64s; }
+
+@keyframes staggerItem {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- 5. HERO ANIMATIONS ---------- */
+
+@keyframes heroTitleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.hero .hero-kicker {
+    animation: heroTitleReveal .8s .15s var(--motion-ease) both;
+}
+
+.hero .hero-title {
+    animation: heroTitleReveal 1s .3s var(--motion-ease) both;
+}
+
+.hero .hero-description {
+    animation: heroTitleReveal .9s .5s var(--motion-ease) both;
+}
+
+.hero .hero-actions {
+    animation: heroTitleReveal .9s .7s var(--motion-ease) both;
+}
+
+@keyframes heroGlow {
+    0%, 100% {
+        opacity: .25;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .55;
+        transform: scale(1.12);
+    }
+}
+
+.hero-decoration {
+    animation: heroGlow 8s ease-in-out infinite;
+}
+
+/* ---------- 6. GOLD SHIMMER ---------- */
+
+@keyframes goldShimmer {
+    0% {
+        background-position: 200% center;
+    }
+
+    100% {
+        background-position: -200% center;
+    }
+}
+
+.gold-shimmer {
+    background: linear-gradient(
+        100deg,
+        #987238 0%,
+        #D6B77A 25%,
+        #fff1c8 45%,
+        #B18A45 65%,
+        #987238 100%
+    );
+    background-size: 250% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: goldShimmer 6s linear infinite;
+}
+
+@keyframes goldBorder {
+    0%, 100% {
+        border-color: rgba(177,138,69,.25);
+    }
+
+    50% {
+        border-color: rgba(214,183,122,.8);
+    }
+}
+
+.gold-border-glow {
+    animation: goldBorder 4s ease-in-out infinite;
+}
+
+/* ---------- 7. CARD INTERACTIONS ---------- */
+
+.card,
+.news-card,
+.category-card,
+.gallery-item {
+    transition:
+        transform .4s var(--motion-ease),
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+}
+
+.hover-zoom img {
+    transition: transform .7s var(--motion-ease);
+}
+
+.hover-zoom:hover img {
+    transform: scale(1.07);
+}
+
+.hover-glow:hover {
+    box-shadow:
+        0 15px 40px rgba(36,7,17,.1),
+        0 0 0 1px rgba(177,138,69,.35);
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card-entrance {
+    animation: cardEntrance .7s var(--motion-ease) both;
+}
+
+/* ---------- 8. BUTTON INTERACTIONS ---------- */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 50%;
+    height: 200%;
+    transform: rotate(25deg);
+    background: rgba(255,255,255,.17);
+    transition: left .65s var(--motion-ease);
+    z-index: -1;
+}
+
+.btn:hover::before {
+    left: 150%;
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+/* ---------- 9. LOGO MOTION ---------- */
+
+.brand-logo {
+    transition:
+        transform .4s var(--motion-ease),
+        box-shadow .4s ease;
+}
+
+.brand:hover .brand-logo {
+    transform: rotate(-6deg) scale(1.06);
+    box-shadow: 0 8px 22px rgba(177,138,69,.25);
+}
+
+/* ---------- 10. IMAGE MOTION ---------- */
+
+.image-reveal {
+    overflow: hidden;
+}
+
+.image-reveal img {
+    transform: scale(1.12);
+    opacity: .8;
+    transition:
+        transform 1.1s var(--motion-ease),
+        opacity 1s ease;
+}
+
+.image-reveal.visible img {
+    transform: scale(1);
+    opacity: 1;
+}
+
+@keyframes imageFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.image-float {
+    animation: imageFloat 7s ease-in-out infinite;
+}
+
+/* ---------- 11. FLOATING DECORATIONS ---------- */
+
+@keyframes floatSoft {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+}
+
+.float-soft {
+    animation: floatSoft 7s ease-in-out infinite;
+}
+
+.float-delay {
+    animation-delay: 1.5s;
+}
+
+@keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.rotate-slow {
+    animation: rotateSlow 35s linear infinite;
+}
+
+/* ---------- 12. SLIDER TRANSITIONS ---------- */
+
+.slider-slide {
+    opacity: .65;
+    transition: opacity .6s ease;
+}
+
+.slider-slide.active {
+    opacity: 1;
+}
+
+.slider-arrow {
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        color .25s ease;
+}
+
+.slider-arrow:hover {
+    transform: scale(1.08);
+}
+
+.slider-dot {
+    transition:
+        width .3s ease,
+        background .3s ease;
+}
+
+/* ---------- 13. MODAL ANIMATIONS ---------- */
+
+@keyframes modalBackdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalContent {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal.active {
+    animation: modalBackdrop .3s ease both;
+}
+
+.modal.active .modal-content {
+    animation: modalContent .4s var(--motion-ease) both;
+}
+
+/* ---------- 14. ACCORDION MOTION ---------- */
+
+.accordion-trigger i {
+    transition: transform .35s var(--motion-ease);
+}
+
+.accordion-content {
+    animation: fadeIn .3s ease both;
+}
+
+/* ---------- 15. PROGRESS ANIMATION ---------- */
+
+@keyframes progressFill {
+    from { width: 0; }
+}
+
+.progress-bar.animate {
+    animation: progressFill 1.2s var(--motion-ease) both;
+}
+
+/* ---------- 16. LOADING SPINNER ---------- */
+
+@keyframes spinnerRotate {
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    width: 35px;
+    height: 35px;
+    border: 3px solid rgba(177,138,69,.2);
+    border-top-color: var(--hajar-gold, #B18A45);
+    border-radius: 50%;
+    animation: spinnerRotate .8s linear infinite;
+}
+
+.loading-pulse {
+    animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+    0%, 100% { opacity: .45; }
+    50% { opacity: 1; }
+}
+
+/* ---------- 17. SKELETON LOADING ---------- */
+
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: #e9e3da;
+    border-radius: 8px;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.65),
+        transparent
+    );
+    animation: skeletonMove 1.6s infinite;
+}
+
+@keyframes skeletonMove {
+    to { transform: translateX(100%); }
+}
+
+.skeleton-text {
+    height: 13px;
+    margin-bottom: 10px;
+}
+
+.skeleton-title {
+    height: 24px;
+    width: 65%;
+    margin-bottom: 18px;
+}
+
+/* ---------- 18. NOTIFICATION MOTION ---------- */
+
+@keyframes notificationEnter {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.notification {
+    animation: notificationEnter .4s var(--motion-ease) both;
+}
+
+@keyframes notificationPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(177,138,69,.35);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(177,138,69,0);
+    }
+}
+
+.notification-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--hajar-gold, #B18A45);
+    animation: notificationPulse 2s infinite;
+}
+
+/* ---------- 19. BACK TO TOP ---------- */
+
+.back-to-top {
+    transition:
+        opacity .3s ease,
+        visibility .3s ease,
+        transform .3s var(--motion-ease),
+        background .3s ease;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+}
+
+/* ---------- 20. TEXT ANIMATIONS ---------- */
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.text-reveal {
+    animation: textReveal 1s var(--motion-ease) both;
+}
+
+@keyframes underlineReveal {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.animated-underline {
+    position: relative;
+}
+
+.animated-underline::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 2px;
+    background: var(--hajar-gold, #B18A45);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .4s var(--motion-ease);
+}
+
+.animated-underline:hover::after {
+    transform: scaleX(1);
+}
+
+/* ---------- 21. PAGE TRANSITION HELPERS ---------- */
+
+.transition-fade {
+    transition: opacity .35s ease;
+}
+
+.transition-up {
+    transition: transform .35s var(--motion-ease);
+}
+
+.transition-up:hover {
+    transform: translateY(-4px);
+}
+
+/* ---------- 22. ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale,
+    .reveal-blur {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+/* =========================================================
+   END OF HAJAR ANIMATIONS CSS
+   ========================================================= */
