@@ -1,0 +1,1039 @@
+
+/* =========================================================
+   HAJAR DIGITAL SCHOOL
+   RESPONSIVE CSS
+   Premium Adaptive Layout System
+   Mobile • Tablet • Desktop • Ultra-wide
+   ========================================================= */
+
+/* =========================================================
+   01. RESPONSIVE DESIGN TOKENS
+   ========================================================= */
+
+:root {
+    --mobile-gutter: 16px;
+    --tablet-gutter: 28px;
+    --desktop-gutter: 48px;
+
+    --mobile-section-space: 54px;
+    --tablet-section-space: 75px;
+    --desktop-section-space: 100px;
+
+    --mobile-header-height: 68px;
+    --desktop-header-height: 84px;
+}
+
+/* =========================================================
+   02. GLOBAL RESPONSIVE FOUNDATION
+   ========================================================= */
+
+html {
+    width: 100%;
+    overflow-x: clip;
+    scroll-padding-top: 85px;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: clip;
+}
+
+img,
+video,
+iframe,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+.container,
+.container-wide {
+    width: min(100% - 48px, 1200px);
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: var(--desktop-section-space);
+}
+
+.grid-auto {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 24px;
+}
+
+.flex-responsive {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.responsive-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.text-responsive {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   03. ULTRA-WIDE SCREENS
+   1600px and above
+   ========================================================= */
+
+@media (min-width: 1600px) {
+
+    .container {
+        width: min(1320px, calc(100% - 100px));
+    }
+
+    .container-wide {
+        width: min(1500px, calc(100% - 100px));
+    }
+
+    .section {
+        padding-block: 120px;
+    }
+
+    .section-title {
+        font-size: 3.5rem;
+    }
+
+    .hero {
+        min-height: 760px;
+    }
+
+    .hero-title {
+        font-size: 6rem;
+    }
+
+    .hero-description {
+        font-size: 1.15rem;
+    }
+
+    .news-grid {
+        gap: 32px;
+    }
+
+    .card {
+        padding: 32px;
+    }
+}
+
+/* =========================================================
+   04. DESKTOP
+   1200px – 1599px
+   ========================================================= */
+
+@media (min-width: 1200px) {
+
+    .main-nav {
+        gap: 25px;
+    }
+
+    .header-inner {
+        min-height: var(--desktop-header-height);
+    }
+
+    .desktop-only {
+        display: block;
+    }
+
+    .mobile-only {
+        display: none !important;
+    }
+
+    .hero-inner {
+        padding-block: 110px;
+    }
+
+    .article-layout {
+        grid-template-columns: minmax(0, 1fr) 310px;
+    }
+}
+
+/* =========================================================
+   05. LAPTOP
+   1024px – 1199px
+   ========================================================= */
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+
+    .container,
+    .container-wide {
+        width: calc(100% - 56px);
+    }
+
+    .main-nav {
+        gap: 14px;
+    }
+
+    .main-nav a {
+        font-size: .78rem;
+    }
+
+    .brand-text strong {
+        font-size: 1rem;
+    }
+
+    .header-inner {
+        gap: 16px;
+    }
+
+    .hero {
+        min-height: 590px;
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        gap: 28px;
+    }
+}
+
+/* =========================================================
+   06. TABLET LANDSCAPE
+   900px – 1023px
+   ========================================================= */
+
+@media (min-width: 900px) and (max-width: 1023px) {
+
+    .container,
+    .container-wide {
+        width: calc(100% - 48px);
+    }
+
+    .main-nav {
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: .74rem;
+    }
+
+    .header-actions .btn {
+        padding-inline: 14px;
+        font-size: .75rem;
+    }
+
+    .hero {
+        min-height: 560px;
+    }
+
+    .hero-title {
+        font-size: 4rem;
+    }
+
+    .article-layout {
+        grid-template-columns: 1fr 260px;
+        gap: 25px;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   07. TABLET
+   768px – 899px
+   ========================================================= */
+
+@media (min-width: 768px) and (max-width: 899px) {
+
+    .container,
+    .container-wide {
+        width: calc(100% - 44px);
+    }
+
+    .section {
+        padding-block: var(--tablet-section-space);
+    }
+
+    .header-inner {
+        min-height: 72px;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 25px 22px;
+        background: var(--hajar-paper, #FAF7F0);
+        border-bottom: 1px solid rgba(177,138,69,.2);
+        box-shadow: 0 15px 30px rgba(36,7,17,.1);
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 13px 8px;
+        font-size: .9rem;
+        border-bottom: 1px solid rgba(36,7,17,.06);
+    }
+
+    .menu-toggle {
+        display: grid;
+        place-items: center;
+    }
+
+    .header-actions .btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 560px;
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 7vw, 4rem);
+    }
+
+    .hero-description {
+        font-size: .95rem;
+    }
+
+    .hero-decoration {
+        width: 240px;
+        opacity: .25;
+        left: -60px;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .article-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .article-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured-news {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .featured-news-content {
+        padding: 25px;
+    }
+}
+
+/* =========================================================
+   08. LARGE MOBILE
+   600px – 767px
+   ========================================================= */
+
+@media (min-width: 600px) and (max-width: 767px) {
+
+    .container,
+    .container-wide {
+        width: calc(100% - 36px);
+    }
+
+    .section {
+        padding-block: 65px;
+    }
+
+    .header-inner {
+        min-height: var(--mobile-header-height);
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px 20px;
+        background: var(--hajar-paper, #FAF7F0);
+        border-bottom: 1px solid rgba(177,138,69,.2);
+        box-shadow: 0 15px 30px rgba(36,7,17,.1);
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 13px 8px;
+        border-bottom: 1px solid rgba(36,7,17,.06);
+    }
+
+    .menu-toggle {
+        display: grid;
+        place-items: center;
+    }
+
+    .header-actions .btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 510px;
+    }
+
+    .hero-inner {
+        padding-block: 75px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.6rem, 8vw, 3.7rem);
+    }
+
+    .hero-decoration {
+        width: 190px;
+        left: -85px;
+        top: 10%;
+        transform: none;
+        opacity: .2;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .article-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .article-sidebar {
+        position: static;
+    }
+
+    .featured-news {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-news-media {
+        min-height: 260px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   09. MOBILE
+   400px – 599px
+   ========================================================= */
+
+@media (min-width: 400px) and (max-width: 599px) {
+
+    html {
+        font-size: 15px;
+    }
+
+    .container,
+    .container-wide {
+        width: calc(100% - 32px);
+    }
+
+    .section {
+        padding-block: var(--mobile-section-space);
+    }
+
+    .header-inner {
+        min-height: 66px;
+        gap: 12px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        font-size: 1.2rem;
+    }
+
+    .brand-text strong {
+        font-size: .95rem;
+    }
+
+    .brand-text small {
+        font-size: .55rem;
+        letter-spacing: 1px;
+    }
+
+    .menu-toggle {
+        width: 41px;
+        height: 41px;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 18px 20px;
+        background: var(--hajar-paper, #FAF7F0);
+        border-bottom: 1px solid rgba(177,138,69,.2);
+        box-shadow: 0 15px 30px rgba(36,7,17,.1);
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 13px 7px;
+        border-bottom: 1px solid rgba(36,7,17,.06);
+        font-size: .87rem;
+    }
+
+    .header-actions .btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 510px;
+    }
+
+    .hero-inner {
+        padding-block: 65px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.4rem, 10vw, 3.2rem);
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: .9rem;
+        line-height: 2.1;
+    }
+
+    .hero-decoration {
+        width: 170px;
+        left: -95px;
+        top: 10%;
+        transform: none;
+        opacity: .18;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .section-title {
+        font-size: 1.9rem;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .category-card {
+        min-height: 145px;
+        padding: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .stat-card {
+        padding: 21px 12px;
+    }
+
+    .stat-number {
+        font-size: 1.9rem;
+    }
+
+    .article-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .article-sidebar {
+        position: static;
+    }
+
+    .featured-news {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-news-media {
+        min-height: 225px;
+    }
+
+    .featured-news-content {
+        padding: 22px;
+    }
+
+    .featured-news-content h2 {
+        font-size: 1.4rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .filter-toolbar {
+        align-items: stretch;
+    }
+
+    .filter-search,
+    .filter-select {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 12px;
+        scrollbar-width: thin;
+    }
+
+    .tab-button {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .data-table {
+        min-width: 580px;
+    }
+
+    .modal {
+        padding: 12px;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+}
+
+/* =========================================================
+   10. SMALL MOBILE
+   320px – 399px
+   ========================================================= */
+
+@media (max-width: 399px) {
+
+    html {
+        font-size: 14px;
+    }
+
+    .container,
+    .container-wide {
+        width: calc(100% - 26px);
+    }
+
+    .section {
+        padding-block: 48px;
+    }
+
+    .header-inner {
+        min-height: 62px;
+        gap: 8px;
+    }
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brand-logo {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .brand-text strong {
+        font-size: .85rem;
+    }
+
+    .brand-text small {
+        font-size: .48rem;
+        letter-spacing: .7px;
+    }
+
+    .menu-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .hero-inner {
+        padding-block: 55px;
+    }
+
+    .hero-title {
+        font-size: 2.35rem;
+        line-height: 1.5;
+        letter-spacing: -.8px;
+    }
+
+    .hero-description {
+        font-size: .86rem;
+        line-height: 2;
+    }
+
+    .hero-kicker {
+        font-size: .73rem;
+    }
+
+    .hero-decoration {
+        width: 130px;
+        left: -75px;
+        top: 8%;
+        transform: none;
+        opacity: .15;
+    }
+
+    .section-title {
+        font-size: 1.7rem;
+    }
+
+    .section-description {
+        font-size: .88rem;
+    }
+
+    .news-grid,
+    .category-grid,
+    .stats-grid,
+    .gallery-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        min-height: 125px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .featured-news-media {
+        min-height: 190px;
+    }
+
+    .featured-news-content {
+        padding: 18px;
+    }
+
+    .card,
+    .panel {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .profile-card {
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    .profile-avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .file-card {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .file-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .btn {
+        min-height: 45px;
+        padding-inline: 16px;
+    }
+
+    .filter-toolbar {
+        padding: 12px;
+    }
+
+    .tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+    }
+
+    .tab-button {
+        flex: 0 0 auto;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .modal-content {
+        padding: 17px;
+        border-radius: 15px;
+    }
+
+    .pagination {
+        gap: 5px;
+    }
+
+    .page-number {
+        min-width: 35px;
+        height: 35px;
+    }
+
+    .toast-container {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .toast {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* =========================================================
+   11. LANDSCAPE MOBILE
+   ========================================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .hero {
+        min-height: 430px;
+    }
+
+    .hero-inner {
+        padding-block: 45px;
+    }
+
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+    .site-header {
+        position: relative;
+    }
+
+    .modal-content {
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+}
+
+/* =========================================================
+   12. TOUCH DEVICE OPTIMIZATION
+   ========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .card:hover,
+    .news-card:hover,
+    .category-card:hover,
+    .gallery-item:hover {
+        transform: none;
+    }
+
+    .btn,
+    .tab-button,
+    .slider-arrow,
+    .menu-toggle,
+    .page-number {
+        min-height: 44px;
+    }
+
+    .main-nav a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    .hover-zoom:hover img {
+        transform: none;
+    }
+
+    .back-to-top {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* =========================================================
+   13. HIGH-DENSITY DISPLAYS
+   ========================================================= */
+
+@media (min-resolution: 2dppx) {
+
+    .image-frame img,
+    .news-card-image img,
+    .gallery-item img {
+        image-rendering: auto;
+    }
+}
+
+/* =========================================================
+   14. ACCESSIBILITY & REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale,
+    .reveal-blur {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+/* =========================================================
+   15. PRINT OPTIMIZATION
+   ========================================================= */
+
+@media print {
+
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 12pt;
+    }
+
+    .site-header,
+    .site-footer,
+    .menu-toggle,
+    .back-to-top,
+    .header-actions,
+    .slider-controls,
+    .social-links,
+    .no-print {
+        display: none !important;
+    }
+
+    .container,
+    .container-wide {
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    .section {
+        padding-block: 20px !important;
+    }
+
+    .card,
+    .panel,
+    .news-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: underline;
+    }
+
+    img {
+        max-width: 100% !important;
+        break-inside: avoid;
+    }
+}
+
+/* =========================================================
+   END OF HAJAR RESPONSIVE CSS
+   ========================================================= */
